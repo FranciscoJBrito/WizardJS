@@ -1,7 +1,57 @@
-import { app, BrowserWindow, Menu, shell, dialog } from 'electron';
-import path from 'node:path';
+import { app, BrowserWindow, dialog, Menu, shell } from 'electron';
 import started from 'electron-squirrel-startup';
 import { autoUpdater } from 'electron-updater';
+import fs from 'node:fs';
+import path from 'node:path';
+
+// simple i18n for main process
+let translations: Record<string, string> = {};
+
+function loadTranslations() {
+  // retrieve the system locale for translation
+  const systemLocale = app.getLocale();
+
+  let locale = 'en';
+  if (systemLocale.startsWith('es')) locale = 'es';
+  else if (systemLocale === 'de-CH') locale = 'de_CH';
+  else if (systemLocale.startsWith('de')) locale = 'de';
+
+  const localesPath = app.isPackaged
+    ? path.join(process.resourcesPath, 'app.asar', 'renderer', 'main_window', 'locales')
+    : path.join(__dirname, '..', 'renderer', 'main_window', 'locales');
+
+  // load the translation file
+  try {
+    const filePath = path.join(localesPath, locale, 'translation.json');
+    if (fs.existsSync(filePath)) {
+      translations = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
+    } else {
+      // fallback to English
+      const enPath = path.join(localesPath, 'en', 'translation.json');
+      if (fs.existsSync(enPath)) {
+        translations = JSON.parse(fs.readFileSync(enPath, 'utf-8'));
+      }
+    }
+  } catch (err) {
+    console.error('Failed to load translations:', err);
+  }
+}
+
+/** 
+ * return a translated value for the given key
+ * if no translation exists, return the original string value
+ * @param key - the key to translate
+ * @param vars - the variables to substitute in the translation
+ */
+function t(key: string, vars?: Record<string, string | number>): string {
+  let text = translations[key] || key;
+  if (vars) {
+    for (const [k, v] of Object.entries(vars)) {
+      text = text.replace(new RegExp(`\\{\\{${k}\\}\\}`, 'g'), String(v));
+    }
+  }
+  return text;
+}
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -212,9 +262,9 @@ function setupAutoUpdater() {
   autoUpdater.on('update-available', (info: { version: string }) => {
     dialog.showMessageBox({
       type: 'info',
-      title: 'Actualización disponible',
-      message: `Una nueva versión (${info.version}) está disponible. ¿Deseas descargarla ahora?`,
-      buttons: ['Descargar', 'Más tarde'],
+      title: t('updateAvailable'),
+      message: t('updateAvailableMessage', { version: info.version }),
+      buttons: [t('downloadButton'), t('laterButton')],
       defaultId: 0,
     }).then((result) => {
       if (result.response === 0) {
@@ -234,9 +284,9 @@ function setupAutoUpdater() {
   autoUpdater.on('update-downloaded', (info: { version: string }) => {
     dialog.showMessageBox({
       type: 'info',
-      title: 'Actualización lista',
-      message: `La versión ${info.version} se ha descargado. ¿Reiniciar ahora para instalar?`,
-      buttons: ['Reiniciar', 'Más tarde'],
+      title: t('updateReady'),
+      message: t('updateReadyMessage', { version: info.version }),
+      buttons: [t('restartButton'), t('laterButton')],
       defaultId: 0,
     }).then((result) => {
       if (result.response === 0) {
@@ -261,8 +311,9 @@ function setupAutoUpdater() {
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.on('ready', () => {
+  loadTranslations();
   createWindow();
-  
+
   // Solo verificar actualizaciones en producción
   if (process.env.NODE_ENV !== 'development') {
     setupAutoUpdater();
