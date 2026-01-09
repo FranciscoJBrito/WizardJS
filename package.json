@@ -1,7 +1,7 @@
 {
   "name": "wizardjs",
   "productName": "WizardJS",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "WizardJS - The Ultimate JavaScript & TypeScript Playground",
   "main": ".vite/build/main.js",
   "homepage": "https://github.com/FranciscoJBrito/WizardJS",
