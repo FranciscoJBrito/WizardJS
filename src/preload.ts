@@ -5,6 +5,9 @@ import { contextBridge, ipcRenderer } from 'electron';
 
 // Exponer API segura al renderer
 contextBridge.exposeInMainWorld('electronAPI', {
+  // Información de la app (la versión sale de package.json vía app.getVersion())
+  getVersion: (): Promise<string> => ipcRenderer.invoke('app:get-version'),
+
   // Listeners para eventos del menú
   onMenuNewFile: (callback: () => void) => {
     ipcRenderer.on('menu-new-file', callback);
