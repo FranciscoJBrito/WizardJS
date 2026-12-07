@@ -62,7 +62,6 @@
   },
   "dependencies": {
     "electron-squirrel-startup": "^1.0.1",
-    "electron-updater": "^6.3.9",
     "i18next": "^25.7.1",
     "i18next-http-backend": "^3.0.2",
     "monaco-editor": "^0.52.2",

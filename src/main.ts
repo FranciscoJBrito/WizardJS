@@ -1,62 +1,18 @@
-import { app, BrowserWindow, dialog, Menu, shell } from 'electron';
-import started from 'electron-squirrel-startup';
-import { autoUpdater } from 'electron-updater';
-import fs from 'node:fs';
+import { app, BrowserWindow, Menu, shell, ipcMain } from 'electron';
 import path from 'node:path';
-
-// simple i18n for main process
-let translations: Record<string, string> = {};
-
-function loadTranslations() {
-  // retrieve the system locale for translation
-  const systemLocale = app.getLocale();
-
-  let locale = 'en';
-  if (systemLocale.startsWith('es')) locale = 'es';
-  else if (systemLocale === 'de-CH') locale = 'de_CH';
-  else if (systemLocale.startsWith('de')) locale = 'de';
-
-  const localesPath = app.isPackaged
-    ? path.join(process.resourcesPath, 'app.asar', 'renderer', 'main_window', 'locales')
-    : path.join(__dirname, '..', 'renderer', 'main_window', 'locales');
-
-  // load the translation file
-  try {
-    const filePath = path.join(localesPath, locale, 'translation.json');
-    if (fs.existsSync(filePath)) {
-      translations = JSON.parse(fs.readFileSync(filePath, 'utf-8'));
-    } else {
-      // fallback to English
-      const enPath = path.join(localesPath, 'en', 'translation.json');
-      if (fs.existsSync(enPath)) {
-        translations = JSON.parse(fs.readFileSync(enPath, 'utf-8'));
-      }
-    }
-  } catch (err) {
-    console.error('Failed to load translations:', err);
-  }
-}
-
-/** 
- * return a translated value for the given key
- * if no translation exists, return the original string value
- * @param key - the key to translate
- * @param vars - the variables to substitute in the translation
- */
-function t(key: string, vars?: Record<string, string | number>): string {
-  let text = translations[key] || key;
-  if (vars) {
-    for (const [k, v] of Object.entries(vars)) {
-      text = text.replace(new RegExp(`\\{\\{${k}\\}\\}`, 'g'), String(v));
-    }
-  }
-  return text;
-}
+import started from 'electron-squirrel-startup';
+import { checkForUpdates } from './updateChecker';
+import { loadTranslations } from './mainI18n';
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
   app.quit();
 }
+
+// Packaged: Forge copies the icon to resources/ (extraResource). Dev: project's build/ folder.
+const iconPath = app.isPackaged
+  ? path.join(process.resourcesPath, 'icon.png')
+  : path.join(app.getAppPath(), 'build', 'icon.png');
 
 const createWindow = () => {
   // Create the browser window.
@@ -71,7 +27,7 @@ const createWindow = () => {
       nodeIntegration: false,
       contextIsolation: true,
     },
-    icon: path.join(__dirname, '../build/icon.png'),
+    icon: iconPath,
     show: false, // Don't show until ready
   });
 
@@ -231,6 +187,10 @@ const createMenu = () => {
           }
         },
         {
+          label: 'Check for Updates...',
+          click: () => checkForUpdates({ interactive: true }),
+        },
+        {
           label: 'Learn More',
           click: async () => {
             await shell.openExternal('https://github.com/FranciscoJBrito/WizardJS');
@@ -244,79 +204,17 @@ const createMenu = () => {
   Menu.setApplicationMenu(menu);
 };
 
-// ============================================
-// Auto-Update Configuration
-// ============================================
-function setupAutoUpdater() {
-  // Configurar logging
-  autoUpdater.logger = console;
-  
-  // No descargar automáticamente, preguntar primero
-  autoUpdater.autoDownload = false;
-  autoUpdater.autoInstallOnAppQuit = true;
-
-  autoUpdater.on('checking-for-update', () => {
-    console.log('Checking for updates...');
-  });
-
-  autoUpdater.on('update-available', (info: { version: string }) => {
-    dialog.showMessageBox({
-      type: 'info',
-      title: t('updateAvailable'),
-      message: t('updateAvailableMessage', { version: info.version }),
-      buttons: [t('downloadButton'), t('laterButton')],
-      defaultId: 0,
-    }).then((result) => {
-      if (result.response === 0) {
-        autoUpdater.downloadUpdate();
-      }
-    });
-  });
-
-  autoUpdater.on('update-not-available', () => {
-    console.log('No updates available.');
-  });
-
-  autoUpdater.on('download-progress', (progressObj: { percent: number }) => {
-    console.log(`Download progress: ${progressObj.percent.toFixed(1)}%`);
-  });
-
-  autoUpdater.on('update-downloaded', (info: { version: string }) => {
-    dialog.showMessageBox({
-      type: 'info',
-      title: t('updateReady'),
-      message: t('updateReadyMessage', { version: info.version }),
-      buttons: [t('restartButton'), t('laterButton')],
-      defaultId: 0,
-    }).then((result) => {
-      if (result.response === 0) {
-        autoUpdater.quitAndInstall();
-      }
-    });
-  });
-
-  autoUpdater.on('error', (err: Error) => {
-    console.error('Auto-updater error:', err);
-  });
-
-  // Verificar actualizaciones después de 3 segundos
-  setTimeout(() => {
-    autoUpdater.checkForUpdates().catch((err: Error) => {
-      console.error('Failed to check for updates:', err);
-    });
-  }, 3000);
-}
-
 // This method will be called when Electron has finished
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.on('ready', () => {
   loadTranslations();
+  ipcMain.handle('app:get-version', () => app.getVersion());
+
   createWindow();
 
-  // Solo verificar actualizaciones en producción
-  if (process.env.NODE_ENV !== 'development') {
-    setupAutoUpdater();
+  if (app.isPackaged) {
+    setTimeout(() => checkForUpdates(), 3000);
   }
 });
 
