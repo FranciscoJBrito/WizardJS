@@ -79,14 +79,18 @@ export function looksLikeIncompleteTyping(code: string) {
   return p.some((rx) => rx.test(last));
 }
 
+// Case-sensitive with word boundaries: JS identifiers are case-sensitive, so
+// `function(` or `prefetch()` must not be confused with `Function(` or `fetch(`.
+const DANGEROUS_PATTERNS = [
+  /\b(setInterval|setTimeout)\b/,
+  /\b(XMLHttpRequest|fetch)\b/,
+  /\b(localStorage|sessionStorage)\b/,
+  /\b(document|window|global)\./,
+  /\beval\s*\(/,
+  /\bFunction\s*\(/,
+  /\bimport\s|\brequire\s*\(/,
+];
+
 export function containsDangerousCode(code: string) {
-  return [
-    /setInterval|setTimeout/gi,
-    /XMLHttpRequest|fetch/gi,
-    /localStorage|sessionStorage/gi,
-    /document\.|window\.|global\./gi,
-    /eval\s*\(/gi,
-    /Function\s*\(/gi,
-    /import\s|require\s*\(/gi,
-  ].some((rx) => rx.test(code));
+  return DANGEROUS_PATTERNS.some((rx) => rx.test(code));
 }
