@@ -31,8 +31,9 @@ jobs:
             platform: win32
             arch: x64
             name: Windows
-          # Linux build
-          - os: ubuntu-latest
+          # Linux build. Pinned: newer images ship rpm >= 4.20, which runs %install from a
+          # different directory and breaks electron-installer-redhat's spec ("cp: cannot stat 'usr/*'")
+          - os: ubuntu-24.04
             platform: linux
             arch: x64
             name: Linux
