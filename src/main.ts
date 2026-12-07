@@ -2,6 +2,7 @@ import { app, BrowserWindow, Menu, shell, ipcMain } from 'electron';
 import path from 'node:path';
 import started from 'electron-squirrel-startup';
 import { checkForUpdates } from './updateChecker';
+import { loadTranslations } from './mainI18n';
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -207,6 +208,7 @@ const createMenu = () => {
 // initialization and is ready to create browser windows.
 // Some APIs can only be used after this event occurs.
 app.on('ready', () => {
+  loadTranslations();
   ipcMain.handle('app:get-version', () => app.getVersion());
 
   createWindow();
