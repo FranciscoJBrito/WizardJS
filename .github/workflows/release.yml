@@ -138,7 +138,7 @@ jobs:
             
             **macOS:**
             - **Intel Macs:** Download `WizardJS-macOS-Intel.zip`
-            - **Apple Silicon (M1/M2/M3):** Download `WizardJS-macOS-AppleSilicon.zip`
+            - **Apple Silicon (M-series):** Download `WizardJS-macOS-AppleSilicon.zip`
             
             **Windows:**
             - Download the `.exe` installer
@@ -151,9 +151,10 @@ jobs:
             - Complete JavaScript & TypeScript support
             - Monaco Editor with full IntelliSense
             - Multiple themes and professional fonts
-            - Multi-language interface (English & Spanish)
+            - Multi-language interface (English, Spanish & German)
             - Smart auto-run with security sandbox
             - Persistent configuration
+            - Built-in check for new versions (Help → Check for Updates)
             
             ### 🔧 Installation
             
@@ -168,9 +169,6 @@ jobs:
             
             **Linux:** Install the `.deb` or `.rpm` package using your package manager
             
-            ---
-            
-            **Full changelog:** https://github.com/FranciscoJBrito/WizardJS/compare/v0.0.0...${{ steps.version.outputs.version }}
           files: |
             ./release-files/*
         env:
