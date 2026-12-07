@@ -1,24 +1,11 @@
 import { app, dialog, shell } from 'electron';
+import { t } from './mainI18n';
 
 // The app is unsigned on macOS and uses Squirrel on Windows, so updates can't be
 // installed automatically: we notify the user and open the release page instead.
 
 const LATEST_RELEASE_API = 'https://api.github.com/repos/FranciscoJBrito/WizardJS/releases/latest';
 const REQUEST_TIMEOUT_MS = 10_000;
-
-// Kept in one place so they can move to main-process i18n later.
-const strings = {
-  availableTitle: 'Update available',
-  availableMessage: (latest: string, current: string) =>
-    `WizardJS ${latest} is available (you have ${current}).`,
-  availableDetail: 'The download page will open in your browser.',
-  download: 'Download',
-  later: 'Later',
-  upToDateTitle: 'No updates',
-  upToDateMessage: (current: string) => `You're running the latest version (${current}).`,
-  errorTitle: 'Update check failed',
-  errorMessage: 'Could not check for updates. Please try again later.',
-};
 
 interface LatestRelease {
   version: string;
@@ -66,7 +53,11 @@ export async function checkForUpdates({ interactive = false } = {}): Promise<voi
   } catch (err) {
     console.error('Update check failed:', err);
     if (interactive) {
-      await dialog.showMessageBox({ type: 'error', title: strings.errorTitle, message: strings.errorMessage });
+      await dialog.showMessageBox({
+        type: 'error',
+        title: t('updateErrorTitle'),
+        message: t('updateErrorMessage'),
+      });
     }
     return;
   }
@@ -74,10 +65,10 @@ export async function checkForUpdates({ interactive = false } = {}): Promise<voi
   if (compareVersions(latest.version, current) > 0) {
     const { response } = await dialog.showMessageBox({
       type: 'info',
-      title: strings.availableTitle,
-      message: strings.availableMessage(latest.version, current),
-      detail: strings.availableDetail,
-      buttons: [strings.download, strings.later],
+      title: t('updateAvailable'),
+      message: t('updateAvailableMessage', { latest: latest.version, current }),
+      detail: t('updateAvailableDetail'),
+      buttons: [t('downloadButton'), t('laterButton')],
       defaultId: 0,
       cancelId: 1,
     });
@@ -87,8 +78,8 @@ export async function checkForUpdates({ interactive = false } = {}): Promise<voi
   } else if (interactive) {
     await dialog.showMessageBox({
       type: 'info',
-      title: strings.upToDateTitle,
-      message: strings.upToDateMessage(current),
+      title: t('upToDateTitle'),
+      message: t('upToDateMessage', { current }),
     });
   }
 }

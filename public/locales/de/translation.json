@@ -48,10 +48,12 @@
     "infiniteLoopWithoutBody": "Endlosschleife erkannt - while ohne Ausführungskörper",
     "incompleteControlStructure": "Unvollständige Kontrollstruktur",
     "updateAvailable": "Update verfügbar",
-    "updateAvailableMessage": "Eine neue Version ({{version}}) ist verfügbar. Möchten Sie sie jetzt herunterladen?",
+    "updateAvailableMessage": "WizardJS {{latest}} ist verfügbar (installiert: {{current}}).",
     "downloadButton": "Herunterladen",
     "laterButton": "Später",
-    "updateReady": "Update bereit",
-    "updateReadyMessage": "Version {{version}} wurde heruntergeladen. Jetzt neu starten, um zu installieren?",
-    "restartButton": "Neu starten"
+    "updateAvailableDetail": "Die Download-Seite wird in Ihrem Browser geöffnet.",
+    "upToDateTitle": "Keine Updates",
+    "upToDateMessage": "Sie verwenden bereits die neueste Version ({{current}}).",
+    "updateErrorTitle": "Update-Prüfung fehlgeschlagen",
+    "updateErrorMessage": "Es konnte nicht nach Updates gesucht werden. Bitte versuchen Sie es später erneut."
 }

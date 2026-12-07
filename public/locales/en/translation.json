@@ -48,10 +48,12 @@
     "infiniteLoopWithoutBody": "Infinite loop detected - while without execution body",
     "incompleteControlStructure": "Incomplete control structure",
     "updateAvailable": "Update available",
-    "updateAvailableMessage": "A new version ({{version}}) is available. Do you want to download it now?",
+    "updateAvailableMessage": "WizardJS {{latest}} is available (you have {{current}}).",
     "downloadButton": "Download",
     "laterButton": "Later",
-    "updateReady": "Update ready",
-    "updateReadyMessage": "Version {{version}} has been downloaded. Restart now to install?",
-    "restartButton": "Restart"
+    "updateAvailableDetail": "The download page will open in your browser.",
+    "upToDateTitle": "No updates",
+    "upToDateMessage": "You're running the latest version ({{current}}).",
+    "updateErrorTitle": "Update check failed",
+    "updateErrorMessage": "Could not check for updates. Please try again later."
 }
