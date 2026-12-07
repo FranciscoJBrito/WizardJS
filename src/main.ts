@@ -8,7 +8,7 @@ if (started) {
   app.quit();
 }
 
-// Empaquetada: forge copia el ícono a resources/ (extraResource). En dev: carpeta build/ del proyecto.
+// Packaged: Forge copies the icon to resources/ (extraResource). Dev: project's build/ folder.
 const iconPath = app.isPackaged
   ? path.join(process.resourcesPath, 'icon.png')
   : path.join(app.getAppPath(), 'build', 'icon.png');
@@ -211,7 +211,6 @@ app.on('ready', () => {
 
   createWindow();
 
-  // Solo chequear actualizaciones en la app empaquetada
   if (app.isPackaged) {
     setTimeout(() => checkForUpdates(), 3000);
   }

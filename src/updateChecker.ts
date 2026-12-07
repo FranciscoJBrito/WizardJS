@@ -1,12 +1,12 @@
 import { app, dialog, shell } from 'electron';
 
-// La app no está firmada (macOS) y se distribuye con Squirrel (Windows), así que
-// no instalamos actualizaciones solos: avisamos y llevamos al usuario a la release.
+// The app is unsigned on macOS and uses Squirrel on Windows, so updates can't be
+// installed automatically: we notify the user and open the release page instead.
 
 const LATEST_RELEASE_API = 'https://api.github.com/repos/FranciscoJBrito/WizardJS/releases/latest';
 const REQUEST_TIMEOUT_MS = 10_000;
 
-// Textos centralizados para poder pasarlos a i18n del proceso main más adelante.
+// Kept in one place so they can move to main-process i18n later.
 const strings = {
   availableTitle: 'Update available',
   availableMessage: (latest: string, current: string) =>
@@ -40,7 +40,7 @@ async function fetchLatestRelease(): Promise<LatestRelease> {
   return { version: data.tag_name.replace(/^v/, ''), url: data.html_url };
 }
 
-/** Compara versiones "x.y.z" (ignora sufijos de pre-release). Devuelve >0 si a > b. */
+/** Compares "x.y.z" versions (pre-release suffixes ignored). Returns >0 if a > b. */
 export function compareVersions(a: string, b: string): number {
   const parse = (v: string) => v.split('-')[0].split('.').map((n) => parseInt(n, 10) || 0);
   const pa = parse(a);
@@ -53,9 +53,9 @@ export function compareVersions(a: string, b: string): number {
 }
 
 /**
- * Busca una versión nueva en GitHub Releases.
- * @param interactive true cuando lo pide el usuario desde el menú: informa también
- *   "ya estás al día" y los errores. En el chequeo automático solo avisa si hay update.
+ * Checks GitHub Releases for a newer version.
+ * @param interactive true when triggered from the menu: also reports "up to date"
+ *   and errors. The automatic startup check only notifies when an update exists.
  */
 export async function checkForUpdates({ interactive = false } = {}): Promise<void> {
   const current = app.getVersion();
