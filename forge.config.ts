@@ -19,6 +19,7 @@ const config: ForgeConfig = {
       name: 'WizardJS',
       schemes: ['wizardjs']
     }],
+    extraResource: ['./build/icon.png'],
   },
   rebuildConfig: {},
   makers: [
