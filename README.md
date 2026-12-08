@@ -103,7 +103,7 @@ When you download an app from the internet, macOS adds a "quarantine" attribute.
 ## Development
 
 ### Prerequisites
-- **Node.js** (version 20 or higher)
+- **Node.js** 22 (see `.nvmrc`)
 - **npm** (included with Node.js)
 - **macOS, Windows, or Linux**
 
@@ -216,13 +216,7 @@ wizardjs/
 
 ## Contributing
 
-Contributions are welcome! If you want to contribute:
-
-1. Fork the project
-2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
-3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
-4. Push to the branch (`git push origin feature/AmazingFeature`)
-5. Open a Pull Request
+Contributions are welcome! Please read the [contributing guide](CONTRIBUTING.md) before opening a pull request. In short: branch off `develop` and open your PR against `develop`.
 
 ## License
 
