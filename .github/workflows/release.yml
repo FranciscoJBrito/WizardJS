@@ -48,11 +48,8 @@ jobs:
           node-version-file: '.nvmrc'
           cache: 'npm'
           
-      - name: Clean npm cache and install dependencies
-        shell: bash
-        run: |
-          rm -rf node_modules package-lock.json
-          npm install
+      - name: Install dependencies from the lockfile
+        run: npm ci
         
       - name: Build application
         run: npm run make -- --arch=${{ matrix.arch }}
