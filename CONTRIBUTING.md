@@ -1,0 +1,53 @@
+# Contributing to WizardJS
+
+Thanks for your interest in contributing! Bug reports, ideas, translations and code are all welcome.
+
+## Reporting bugs and requesting features
+
+- Search the [existing issues](https://github.com/FranciscoJBrito/WizardJS/issues) first to avoid duplicates.
+- Open a new issue using the **Bug report** or **Feature request** template.
+- For questions or open-ended ideas, use [Discussions](https://github.com/FranciscoJBrito/WizardJS/discussions).
+
+## Branches
+
+- **`develop`** is the default branch, and all pull requests go there.
+- **`main`** only contains released versions. It's updated from `develop` when a new version is published.
+
+## Development setup
+
+**Prerequisites:** Node.js 22 (the version in [`.nvmrc`](.nvmrc)) and npm.
+
+```bash
+git clone https://github.com/<your-username>/WizardJS.git
+cd WizardJS
+nvm use        # or `fnm use`, picks up .nvmrc
+npm install
+npm run dev
+```
+
+Before opening a pull request, check that your changes don't add TypeScript or lint errors:
+
+```bash
+npx tsc --noEmit
+npm run lint
+```
+
+To test a packaged build: `npm run package` (output in `out/`).
+
+## Pull requests
+
+1. Fork the repository and create a branch from `develop`:
+   `git checkout -b fix/short-description develop`
+2. Keep each PR focused on a single fix or feature.
+3. Write commit messages in English. The [Conventional Commits](https://www.conventionalcommits.org/) style is preferred (`fix: ...`, `feat: ...`, `docs: ...`).
+4. Open the PR against `develop`, fill in the template and link the related issue (`Closes #123`).
+
+## Code guidelines
+
+- Code, comments and commit messages are in **English**.
+- Every user-facing text must be translated: add the key to **all** files in `public/locales/` (`en`, `es`, `de`, `de_CH`). If you don't speak a language, add the English text and mention it in the PR so someone can help.
+- Follow the existing structure in `src/renderer/` (`core/`, `ui/`, `services/`, `utils/`).
+
+## License
+
+By contributing, you agree that your contributions will be licensed under the [MIT License](LICENSE).
