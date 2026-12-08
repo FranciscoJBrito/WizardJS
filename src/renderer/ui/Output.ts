@@ -1,4 +1,4 @@
-// Tipo de valor para colorear
+// Value type for coloring
 type ValueType = 'string' | 'number' | 'boolean' | 'null' | 'undefined' | 'object' | 'function';
 
 interface OutputItem {
@@ -37,7 +37,7 @@ function stringifyWithType(val: any): OutputItem {
   return { text, type };
 }
 
-// Estado para acumular outputs en la misma línea
+// State for accumulating outputs on the same line
 const lineOutputs = new Map<string, Map<number, OutputItem[]>>();
 let lastResultLine = new Map<string, number>();
 
@@ -47,20 +47,20 @@ export function appendOutput(tabId: string, type: string, args: any[]) {
   ) as HTMLElement | null;
   if (!c) return;
 
-  // Manejar errores de forma especial (con code-frame)
+  // Handle errors specially (with a code frame)
   if (type === "error") {
     renderError(c, args[0]);
     return;
   }
 
-  // Inicializar estado si no existe
+  // Initialize state if it does not exist
   if (!lineOutputs.has(tabId)) {
     lineOutputs.set(tabId, new Map());
     lastResultLine.set(tabId, 0);
   }
   const outputs = lineOutputs.get(tabId)!;
 
-  // Resultado con número de línea (expresiones top-level)
+  // Result with a line number (top-level expressions)
   if (type === "result" && typeof args?.[0] === "number") {
     const resultLine = args[0] as number;
     const val = args[1];
@@ -75,7 +75,7 @@ export function appendOutput(tabId: string, type: string, args: any[]) {
     return;
   }
 
-  // Console.log - verificar si tiene número de línea como primer argumento
+  // Console.log - check whether it has a line number as its first argument
   let consoleLine: number | undefined;
   let realArgs = args;
   
@@ -90,7 +90,7 @@ export function appendOutput(tabId: string, type: string, args: any[]) {
     outputs.set(targetLine, []);
   }
   
-  // Añadir cada argumento con su tipo
+  // Add each argument with its type
   for (const arg of realArgs) {
     outputs.get(targetLine)!.push(stringifyWithType(arg));
   }
@@ -98,7 +98,7 @@ export function appendOutput(tabId: string, type: string, args: any[]) {
   renderOutput(c, tabId);
 }
 
-// Renderizar error con code-frame
+// Render the error with a code frame
 function renderError(container: HTMLElement, errorMsg: string) {
   // Limpiar output anterior
   container.innerHTML = "";
@@ -106,12 +106,12 @@ function renderError(container: HTMLElement, errorMsg: string) {
   const errorDiv = document.createElement("div");
   errorDiv.className = "output-error-container";
   
-  // Separar el mensaje del frame
+  // Split the message from the frame
   const parts = String(errorMsg).split('\n\n');
   const mainMessage = parts[0] || errorMsg;
   const codeFrame = parts.slice(1).join('\n\n');
   
-  // Mensaje principal del error
+  // Main error message
   const msgDiv = document.createElement("div");
   msgDiv.className = "output-error";
   msgDiv.textContent = mainMessage;
@@ -135,7 +135,7 @@ function renderOutput(container: HTMLElement, tabId: string) {
   // Limpiar y re-renderizar
   container.innerHTML = "";
   
-  // Obtener la línea máxima
+  // Get the maximum line
   const maxLine = outputs.size > 0 ? Math.max(...outputs.keys()) : 0;
   
   for (let i = 1; i <= maxLine; i++) {
@@ -151,7 +151,7 @@ function renderOutput(container: HTMLElement, tabId: string) {
     
     const lineContent = outputs.get(i);
     if (lineContent && lineContent.length > 0) {
-      // Crear spans coloreados para cada valor
+      // Create colored spans for each value
       lineContent.forEach((item, idx) => {
         if (idx > 0) {
           content.appendChild(document.createTextNode("  "));
