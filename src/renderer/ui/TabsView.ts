@@ -1,3 +1,4 @@
+import { t } from "i18next";
 import { TabsManager } from "../core/TabsManager";
 import { EditorManager } from "../core/EditorManager";
 
@@ -31,7 +32,7 @@ export function addTabDom(id: string, title: string) {
   const el = document.createElement("div");
   el.className = "tab";
   el.setAttribute("data-tab-id", id);
-  el.innerHTML = `<span class="tab-title">${title}</span><button class="tab-close" title="Close tab"><i class="fas fa-times icon-close"></i><i class="fas fa-circle icon-dirty"></i></button>`;
+  el.innerHTML = `<span class="tab-title">${title}</span><button class="tab-close" data-title-i18n="closeTabTooltip" title="${t("closeTabTooltip")}"><i class="fas fa-times icon-close"></i><i class="fas fa-circle icon-dirty"></i></button>`;
   container.appendChild(el);
 }
 

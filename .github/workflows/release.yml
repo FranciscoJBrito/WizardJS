@@ -31,8 +31,9 @@ jobs:
             platform: win32
             arch: x64
             name: Windows
-          # Linux build
-          - os: ubuntu-latest
+          # Linux build. Pinned: newer images ship rpm >= 4.20, which runs %install from a
+          # different directory and breaks electron-installer-redhat's spec ("cp: cannot stat 'usr/*'")
+          - os: ubuntu-24.04
             platform: linux
             arch: x64
             name: Linux
@@ -41,10 +42,10 @@ jobs:
       - name: Checkout code
         uses: actions/checkout@v4
         
-      - name: Setup Node.js 22
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
-          node-version: '22'
+          node-version-file: '.nvmrc'
           cache: 'npm'
           
       - name: Clean npm cache and install dependencies
@@ -137,7 +138,7 @@ jobs:
             
             **macOS:**
             - **Intel Macs:** Download `WizardJS-macOS-Intel.zip`
-            - **Apple Silicon (M1/M2/M3):** Download `WizardJS-macOS-AppleSilicon.zip`
+            - **Apple Silicon (M-series):** Download `WizardJS-macOS-AppleSilicon.zip`
             
             **Windows:**
             - Download the `.exe` installer
@@ -150,9 +151,10 @@ jobs:
             - Complete JavaScript & TypeScript support
             - Monaco Editor with full IntelliSense
             - Multiple themes and professional fonts
-            - Multi-language interface (English & Spanish)
+            - Multi-language interface (English, Spanish & German)
             - Smart auto-run with security sandbox
             - Persistent configuration
+            - Built-in check for new versions (Help → Check for Updates)
             
             ### 🔧 Installation
             
@@ -167,9 +169,6 @@ jobs:
             
             **Linux:** Install the `.deb` or `.rpm` package using your package manager
             
-            ---
-            
-            **Full changelog:** https://github.com/FranciscoJBrito/WizardJS/compare/v0.0.0...${{ steps.version.outputs.version }}
           files: |
             ./release-files/*
         env:

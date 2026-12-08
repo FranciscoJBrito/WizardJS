@@ -17,6 +17,7 @@ import {
 import { appendOutput, clearOutput, appendSecurity } from "../ui/Output";
 import { AUTO_RUN_DELAY } from "../config/constants";
 import { ExecutionEngine } from "../core/ExecutionEngine";
+import type { ElectronAPI } from "../config/electron";
 import "../config/electron.d.ts";
 import { mountLanguageHandler } from "../services/I18n";
 import { t } from "i18next";
@@ -98,13 +99,12 @@ export class WizardJSApp {
     api.onMenuSaveFile(() => this.saveFile());
     api.onMenuRunCode(() => this.executeCode());
     api.onMenuClearOutput(() => clearOutput(this.tabs.active()));
-    api.onMenuAbout(() => this.showAbout());
+    api.onMenuAbout(() => this.showAbout(api));
   }
 
-  private showAbout() {
-    // Modal simple de About
-    const version = "1.0.0";
-    alert(`WizardJS v${version}\n\n${t('aboutMessage')}`);
+  private async showAbout(api: ElectronAPI) {
+    const version = await api.getVersion();
+    alert(`WizardJS v${version}\n\nThe Ultimate JavaScript & TypeScript Playground\n\n${t('createdBy')}`);
   }
 
   private applyEditorSettings() {
@@ -221,7 +221,7 @@ export class WizardJSApp {
     const td = this.tabs.get(id);
     if (td?.isDirty) {
       const result = await this.showCloseConfirm(
-        t('confirmSaveChanges', { title: td.title })
+        t('saveChangesConfirm', { title: td.title })
       );
       if (result === "cancel") {
         this.editors.get(this.tabs.active())?.focus();

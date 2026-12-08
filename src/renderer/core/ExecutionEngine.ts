@@ -255,7 +255,7 @@ try { __original(); } catch(e){ throw e; }
 
   async run(rawCode: string, sink: LogSink) {
     if (containsDangerousCode(rawCode)) {
-      sink("security", [t('dangerousCodeDetected')]);
+      sink("security", [t('potentiallyDangerousCode')]);
       return;
     }
     
@@ -287,7 +287,7 @@ try { __original(); } catch(e){ throw e; }
           if (abortCtrl.signal.aborted) return;
           if (lines >= MAX_OUTPUT_LINES) {
             sink("security", [
-              t('outputLimitReached', { limit: MAX_OUTPUT_LINES }),
+              t('outputLimitReached', { count: MAX_OUTPUT_LINES }),
             ]);
             abortCtrl.abort();
             return;
@@ -317,13 +317,13 @@ try { __original(); } catch(e){ throw e; }
       if (abortCtrl.signal.aborted) return;
       if (lines >= MAX_OUTPUT_LINES) {
         sink("security", [
-          `Límite de output alcanzado (${MAX_OUTPUT_LINES} líneas)`,
+          t('outputLimitReached', { count: MAX_OUTPUT_LINES }),
         ]);
         abortCtrl.abort();
         return;
       }
       if (Date.now() - started > EXECUTION_TIMEOUT) {
-        sink("security", ["Ejecución detenida por timeout"]);
+        sink("security", [t('executionStoppedByTimeout')]);
         abortCtrl.abort();
         return;
       }
@@ -565,15 +565,15 @@ try { __original(); } catch(e){ throw e; }
   // Formatear error de loop sin cuerpo
   private formatLoopError(code: string, loc: { type: string; line: number; column: number }): string {
     const msg = loc.type === 'while'
-      ? `SyntaxError: ${t('infiniteLoopWhileNoBody')}`
+      ? `SyntaxError: ${t('infiniteLoopWithoutBody')}`
       : `SyntaxError: ${t('incompleteControlStructure')}`;
-    
+
     const frame = codeFrameColumns(
       code,
       { start: { line: loc.line, column: loc.column } },
       { linesAbove: 1, linesBelow: 1, highlightCode: false }
     );
-    
+
     return `${msg}\n\n${frame}`;
   }
 }
