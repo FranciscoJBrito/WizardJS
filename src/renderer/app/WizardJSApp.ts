@@ -33,7 +33,7 @@ export class WizardJSApp {
     configureMonaco();
     registerThemes();
     
-    // Configurar callback global para auto-run en todos los editores
+    // Set up the global auto-run callback for all editors
     this.editors.setOnContentChange((tabId) => {
       this.updateDirtyState(tabId);
       this.scheduleAutoRun(tabId);
@@ -73,7 +73,7 @@ export class WizardJSApp {
       () => this.stopExecution()
     );
     
-    // Inicializar split resizer (usa event delegation, funciona con elementos dinámicos)
+    // Initialize the split resizer (uses event delegation, works with dynamic elements)
     mountSplitResizer();
     mountLanguageHandler();
     mountSettingsUI(this.store, () => this.applyEditorSettings());
@@ -313,7 +313,7 @@ export class WizardJSApp {
       const content = await file.text();
       const name = file.name;
 
-      // Crear nuevo tab con el contenido del archivo
+      // Create a new tab with the file contents
       const id = this.tabs.create();
       this.tabs.set(id, { title: name, content, isDirty: false, file: name, savedContent: content });
       addTabDom(id, name);
@@ -321,13 +321,13 @@ export class WizardJSApp {
       setTimeout(() => {
         this.editors.create(id, content);
         this.switchTo(id);
-        // Actualizar título del tab en el DOM
+        // Update the tab title in the DOM
         const tabEl = document.querySelector(`[data-tab-id="${id}"].tab .tab-title`);
         if (tabEl) tabEl.textContent = name;
         this.persistTabs();
       }, 50);
     } catch (err: any) {
-      // Usuario canceló o error
+      // User cancelled or an error occurred
       if (err.name !== "AbortError") {
         console.error("Error opening file:", err);
       }
@@ -361,12 +361,12 @@ export class WizardJSApp {
       await writable.write(content);
       await writable.close();
 
-      // Actualizar estado del tab
+      // Update the tab state
       const fileName = fileHandle.name;
       this.tabs.set(tabId, { title: fileName, file: fileName, isDirty: false });
       this.markClean(tabId);
 
-      // Actualizar título en el DOM
+      // Update the title in the DOM
       const tabEl = document.querySelector(`[data-tab-id="${tabId}"].tab .tab-title`);
       if (tabEl) tabEl.textContent = fileName;
       this.persistTabs();
