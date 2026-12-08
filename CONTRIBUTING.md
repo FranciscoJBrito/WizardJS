@@ -34,6 +34,24 @@ npm run lint
 
 To test a packaged build: `npm run package` (output in `out/`).
 
+### App icons
+
+The icons in `build/` are generated from `build-asset/icon.png` (1024×1024). If the logo changes, regenerate them:
+
+```bash
+# icon.png and icon.ico (ImageMagick)
+magick build-asset/icon.png -resize 512x512 build/icon.png
+magick build-asset/icon.png -define icon:auto-resize=256,128,64,48,32,16 build/icon.ico
+
+# icon.icns (macOS only)
+mkdir icon.iconset
+for s in 16 32 128 256 512; do
+  sips -z $s $s build-asset/icon.png --out icon.iconset/icon_${s}x${s}.png
+  sips -z $((s*2)) $((s*2)) build-asset/icon.png --out icon.iconset/icon_${s}x${s}@2x.png
+done
+iconutil -c icns icon.iconset -o build/icon.icns && rm -r icon.iconset
+```
+
 ## Pull requests
 
 1. Fork the repository and create a branch from `develop`:
