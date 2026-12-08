@@ -7,6 +7,9 @@ import { contextBridge, ipcRenderer } from 'electron';
 contextBridge.exposeInMainWorld('electronAPI', {
   // App version from package.json (via app.getVersion() in the main process)
   getVersion: (): Promise<string> => ipcRenderer.invoke('app:get-version'),
+  setLanguage: (language: string): void => {
+    ipcRenderer.send('app:set-language', language);
+  },
 
   // Listeners para eventos del menú
   onMenuNewFile: (callback: () => void) => {

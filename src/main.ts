@@ -210,6 +210,11 @@ const createMenu = () => {
 app.on('ready', () => {
   loadTranslations();
   ipcMain.handle('app:get-version', () => app.getVersion());
+  ipcMain.on('app:set-language', (_event, language: unknown) => {
+    if (typeof language === 'string') {
+      loadTranslations(language);
+    }
+  });
 
   createWindow();
 
