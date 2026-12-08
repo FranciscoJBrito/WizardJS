@@ -121,8 +121,9 @@ export class WizardJSApp {
         wordWrap: s.wordWrap ? "on" : "off",
         minimap: { enabled: s.minimap },
         lineNumbers: s.lineNumbers ? "on" : "off",
-        tabSize: s.tabSize,
       });
+      // Indentation is a model option: editor-level tabSize doesn't affect open documents
+      e.getModel()?.updateOptions({ tabSize: s.tabSize, insertSpaces: true });
     });
 
     const tc = getThemeUIColors(s.theme);
