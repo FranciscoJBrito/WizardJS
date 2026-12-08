@@ -44,6 +44,7 @@ export class WizardJSApp {
       for (const { id, data } of restored.tabs) {
         addTabDom(id, data.title);
         addPaneDom(id);
+        updateTabDirty(id, this.tabs.get(id)?.isDirty ?? false);
       }
       setTimeout(() => {
         for (const { id, data } of restored.tabs) {
@@ -223,12 +224,10 @@ export class WizardJSApp {
       const result = await this.showCloseConfirm(
         t('saveChangesConfirm', { title: td.title })
       );
-      if (result === "cancel") {
+      // Keep the tab open if the user cancels, or cancels/fails the save dialog
+      if (result === "cancel" || (result === "save" && !(await this.saveFile(id)))) {
         this.editors.get(this.tabs.active())?.focus();
         return;
-      }
-      if (result === "save") {
-        await this.saveFile();
       }
     }
     this.editors.dispose(id);
@@ -251,10 +250,10 @@ export class WizardJSApp {
       const cancelBtn = document.getElementById("confirmCancel")!;
       const subtitleEl = document.getElementById("confirmSubtitle")!;
       msgEl.textContent = message;
-      subtitleEl.textContent = t('changesWillBeLost') || "Your changes will be lost if you don't save them.";
-      saveBtn.textContent = t('save') || "Save";
-      dontSaveBtn.textContent = t('dontSave') || "Don't Save";
-      cancelBtn.textContent = t('cancel') || "Cancel";
+      subtitleEl.textContent = t('changesWillBeLost');
+      saveBtn.textContent = t('save');
+      dontSaveBtn.textContent = t('dontSave');
+      cancelBtn.textContent = t('cancel');
       overlay.style.display = "flex";
       const cleanup = (result: "save" | "dontsave" | "cancel") => {
         overlay.style.display = "none";
@@ -334,11 +333,11 @@ export class WizardJSApp {
     }
   }
 
-  private async saveFile() {
-    const activeId = this.tabs.active();
-    const ed = this.editors.get(activeId);
-    const td = this.tabs.get(activeId);
-    if (!ed || !td) return;
+  /** Saves the given tab (the active one by default). Resolves to false if cancelled or failed. */
+  private async saveFile(tabId: string = this.tabs.active()): Promise<boolean> {
+    const ed = this.editors.get(tabId);
+    const td = this.tabs.get(tabId);
+    if (!ed || !td) return false;
 
     const content = ed.getValue();
     const suggestedName = td.file || td.title || "untitled.ts";
@@ -363,17 +362,19 @@ export class WizardJSApp {
 
       // Actualizar estado del tab
       const fileName = fileHandle.name;
-      this.tabs.set(activeId, { title: fileName, file: fileName, isDirty: false });
-      this.markClean(activeId);
+      this.tabs.set(tabId, { title: fileName, file: fileName, isDirty: false });
+      this.markClean(tabId);
 
       // Actualizar título en el DOM
-      const tabEl = document.querySelector(`[data-tab-id="${activeId}"].tab .tab-title`);
+      const tabEl = document.querySelector(`[data-tab-id="${tabId}"].tab .tab-title`);
       if (tabEl) tabEl.textContent = fileName;
       this.persistTabs();
+      return true;
     } catch (err: any) {
       if (err.name !== "AbortError") {
         console.error("Error saving file:", err);
       }
+      return false;
     }
   }
   private setupKeyboardShortcuts() {

@@ -30,10 +30,13 @@ export class TabsManager {
       const saved: SerializedTabs = JSON.parse(raw);
       if (!saved.tabs || saved.tabs.length === 0) return null;
       this.tabCounter = saved.tabCounter;
-      this.activeTabId = saved.activeTabId;
       for (const { id, data } of saved.tabs) {
-        this.data.set(id, { ...data, isDirty: false, savedContent: data.content });
+        // Keep unsaved changes marked as dirty across restarts
+        const savedContent = data.savedContent ?? data.content;
+        this.data.set(id, { ...data, savedContent, isDirty: data.content !== savedContent });
       }
+      if (!this.data.has(saved.activeTabId)) saved.activeTabId = saved.tabs[0].id;
+      this.activeTabId = saved.activeTabId;
       return saved;
     } catch {
       return null;
