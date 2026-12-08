@@ -1,4 +1,4 @@
-// Tipos para la API expuesta por el preload script
+// Types for the API exposed by the preload script
 export interface ElectronAPI {
   getVersion: () => Promise<string>;
   onMenuNewFile: (callback: () => void) => void;
