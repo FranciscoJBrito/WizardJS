@@ -190,6 +190,26 @@ const createMenu = () => {
           label: 'Check for Updates...',
           click: () => checkForUpdates({ interactive: true }),
         },
+        { type: 'separator' },
+        {
+          label: 'Report a Bug',
+          click: async () => {
+            await shell.openExternal('https://github.com/FranciscoJBrito/WizardJS/issues/new?template=bug_report.yml');
+          }
+        },
+        {
+          label: 'Ask a Question',
+          click: async () => {
+            await shell.openExternal('https://github.com/FranciscoJBrito/WizardJS/discussions');
+          }
+        },
+        {
+          label: 'Support the Project',
+          click: async () => {
+            await shell.openExternal('https://buymeacoffee.com/franciscoBrito');
+          }
+        },
+        { type: 'separator' },
         {
           label: 'Learn More',
           click: async () => {
