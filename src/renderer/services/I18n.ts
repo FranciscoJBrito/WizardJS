@@ -26,7 +26,7 @@ export function mountLanguageHandler() {
   const config: InitOptions = {
       fallbackLng: 'en',
       lng: initialLanguage,
-      debug: true,
+      debug: process.env.NODE_ENV === 'development',
       backend: {
         loadPath: './locales/{{lng}}/{{ns}}.json',
       }
