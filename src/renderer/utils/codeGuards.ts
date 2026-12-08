@@ -42,7 +42,7 @@ export function hasIncompleteStatement(code: string) {
     /\bif\s*\(.*\)\s*$/,
     /\belse\s*$/,
     /\bfor\s*\(.*\)\s*$/,
-    /\bfor\s*\(?[^)]*$/,           // for incompleto (sin cerrar paréntesis)
+    /\bfor\s*\(?[^)]*$/,           // incomplete for (unclosed parenthesis)
     /\bfor\s*$/,                    // solo "for"
     /\bwhile\s*\(.*\)\s*$/,
     /\bwhile\s*\(?[^)]*$/,         // while incompleto
@@ -74,7 +74,7 @@ export function looksLikeIncompleteTyping(code: string) {
     /^\w+\s*\{$/,
     /^\w+\s*:\s*$/,
     /^\s*\.\w*$/,
-    /^(while|for|if)\s*\([^)]*\)\s*$/,  // loop/if sin cuerpo
+    /^(while|for|if)\s*\([^)]*\)\s*$/,  // loop/if with no body
   ];
   return p.some((rx) => rx.test(last));
 }
