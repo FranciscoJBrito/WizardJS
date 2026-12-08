@@ -31,7 +31,6 @@ export class EditorManager {
       automaticLayout: true,
       tabSize: s.tabSize,
       insertSpaces: true,
-      // Use the tab size from Settings instead of guessing it from the content
       detectIndentation: false,
       wordWrap: s.wordWrap ? "on" : "off",
       lineNumbers: s.lineNumbers ? "on" : "off",
