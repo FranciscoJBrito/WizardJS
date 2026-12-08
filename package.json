@@ -62,8 +62,8 @@
   },
   "dependencies": {
     "electron-squirrel-startup": "^1.0.1",
-    "i18next": "^25.7.1",
-    "i18next-http-backend": "^3.0.2",
+    "i18next": "^26.7.2",
+    "i18next-http-backend": "^4.1.2",
     "monaco-editor": "^0.52.2",
     "vite-plugin-monaco-editor": "^1.1.0"
   }
