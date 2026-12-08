@@ -55,5 +55,8 @@
     "upToDateTitle": "Keine Updates",
     "upToDateMessage": "Sie verwenden bereits die neueste Version ({{current}}).",
     "updateErrorTitle": "Update-Prüfung fehlgeschlagen",
-    "updateErrorMessage": "Es konnte nicht nach Updates gesucht werden. Bitte versuchen Sie es später erneut."
+    "updateErrorMessage": "Es konnte nicht nach Updates gesucht werden. Bitte versuchen Sie es später erneut.",
+    "cancel": "Abbrechen",
+    "dontSave": "Nicht speichern",
+    "changesWillBeLost": "Ihre Änderungen gehen verloren, wenn Sie sie nicht speichern."
 }

@@ -233,12 +233,11 @@ export class ExecutionEngine {
       }
     );
 
-    const infiniteLoopMsg = t('infiniteLoopDetected');
     const prefix = `
 let __loopCount=0;
 const __maxLoops=100000;
 function __loopGuard(){
-  if(++__loopCount>=__maxLoops) throw new Error('${infiniteLoopMsg.replace(/'/g, "\\'")}');
+  if(++__loopCount>=__maxLoops) throw new Error('Infinite loop detected');
   return true;
 }
 const __original = function(){
@@ -365,7 +364,8 @@ try { __original(); } catch(e){ throw e; }
     const errorName = error.name || 'Error';
     
     // Detectar error de bucle infinito (nuestro guard)
-    if (msg.includes('Bucle infinito detectado') || msg.includes('infinite loop')) {
+    if (msg.includes('Infinite loop detected') || msg.includes('infinite loop')) {
+      const translatedMsg = t('infiniteLoopDetected');
       const loopLoc = this.findLoopLocation(rawCode);
       if (loopLoc) {
         const frame = codeFrameColumns(
@@ -373,9 +373,9 @@ try { __original(); } catch(e){ throw e; }
           { start: { line: loopLoc.line, column: loopLoc.column } },
           { linesAbove: 1, linesBelow: 1, highlightCode: false }
         );
-        return `${errorName}: ${msg}\n\n${frame}`;
+        return `${errorName}: ${translatedMsg}\n\n${frame}`;
       }
-      return `${errorName}: ${msg}`;
+      return `${errorName}: ${translatedMsg}`;
     }
 
     // Intentar extraer ubicación del error

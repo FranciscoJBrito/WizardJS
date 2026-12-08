@@ -55,5 +55,8 @@
     "upToDateTitle": "Sin actualizaciones",
     "upToDateMessage": "Ya tienes la última versión ({{current}}).",
     "updateErrorTitle": "Error al buscar actualizaciones",
-    "updateErrorMessage": "No se pudo comprobar si hay actualizaciones. Inténtalo más tarde."
+    "updateErrorMessage": "No se pudo comprobar si hay actualizaciones. Inténtalo más tarde.",
+    "cancel": "Cancelar",
+    "dontSave": "No guardar",
+    "changesWillBeLost": "Los cambios se perderán si no los guardas."
 }

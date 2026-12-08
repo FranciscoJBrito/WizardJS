@@ -55,5 +55,8 @@
     "upToDateTitle": "No updates",
     "upToDateMessage": "You're running the latest version ({{current}}).",
     "updateErrorTitle": "Update check failed",
-    "updateErrorMessage": "Could not check for updates. Please try again later."
+    "updateErrorMessage": "Could not check for updates. Please try again later.",
+    "cancel": "Cancel",
+    "dontSave": "Don't Save",
+    "changesWillBeLost": "Your changes will be lost if you don't save them."
 }

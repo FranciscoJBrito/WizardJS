@@ -99,6 +99,9 @@
                   <option value="tomorrow-night-bright">
                     Tomorrow Night Bright
                   </option>
+                  <option value="ayu-dark">Ayu Dark</option>
+                  <option value="ayu-mirage">Ayu Mirage</option>
+                  <option value="ayu-light">Ayu Light</option>
                 </select>
               </div>
               <div class="setting-item">
@@ -183,6 +186,19 @@
               </div>
             </div>
           </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Confirm dialog (avoids native confirm which breaks Monaco focus) -->
+    <div id="confirmDialog" class="confirm-overlay" style="display:none">
+      <div class="confirm-box">
+        <p id="confirmMessage"><i class="fas fa-exclamation-triangle confirm-warn-icon"></i><span id="confirmMessageText"></span></p>
+        <p id="confirmSubtitle" class="confirm-subtitle"></p>
+        <div class="confirm-actions">
+          <button id="confirmSave" class="confirm-btn confirm-btn-ok"></button>
+          <button id="confirmDontSave" class="confirm-btn confirm-btn-danger"></button>
+          <button id="confirmCancel" class="confirm-btn confirm-btn-cancel"></button>
         </div>
       </div>
     </div>
