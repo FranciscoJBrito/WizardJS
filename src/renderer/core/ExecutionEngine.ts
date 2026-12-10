@@ -18,7 +18,7 @@ export type LogSink = (
 export class ExecutionEngine {
   private abortCtrl: AbortController | null = null;
 
-  // Método público para abortar la ejecución actual
+  // Public method to abort the current execution
   abort() {
     if (this.abortCtrl) {
       this.abortCtrl.abort();
@@ -54,16 +54,16 @@ export class ExecutionEngine {
   }
 
   private injectForInOfGuards(code: string): string {
-    // Buscar for...in/of y añadir guard después de la llave de apertura
+    // Find for...in/of and add a guard after the opening brace
     const forInOfRegex = /\bfor\s*\(/g;
     let result = "";
     let lastIndex = 0;
     let match;
     
     while ((match = forInOfRegex.exec(code)) !== null) {
-      const afterParen = forInOfRegex.lastIndex; // posición después del (
+      const afterParen = forInOfRegex.lastIndex; // position after the (
       
-      // Encontrar el paréntesis de cierre balanceado
+      // Find the matching closing parenthesis
       let depth = 1;
       let i = afterParen;
       while (i < code.length && depth > 0) {
@@ -73,20 +73,20 @@ export class ExecutionEngine {
         i++;
       }
       
-      // Extraer el contenido del for(...)
+      // Extract the contents of the for(...)
       const forContent = code.slice(afterParen, i - 1);
       
-      // Verificar si es for...in o for...of (no for clásico con ;)
+      // Check whether it is for...in or for...of (not a classic for with ;)
       if (!/\b(in|of)\b/.test(forContent) || forContent.includes(';')) {
-        continue; // Es un for clásico, lo manejamos con el otro regex
+        continue; // It is a classic for, handled by the other regex
       }
       
-      // Buscar la llave de apertura {
+      // Find the opening brace {
       let bracePos = i;
       while (bracePos < code.length && /\s/.test(code[bracePos])) bracePos++;
       
       if (code[bracePos] === '{') {
-        // Añadir el código hasta después de la llave, luego el guard
+        // Add the code up to after the brace, then the guard
         result += code.slice(lastIndex, bracePos + 1);
         result += " __loopGuard();";
         lastIndex = bracePos + 1;
@@ -99,21 +99,21 @@ export class ExecutionEngine {
     return result;
   }
 
-  // Instrumentar TODOS los console.log/warn/error/info para incluir número de línea
+  // Instrument ALL console.log/warn/error/info calls to include the line number
   private instrumentConsoleCalls(code: string): string {
     const lines = code.split('\n');
     return lines.map((line, idx) => {
       const lineNo = idx + 1;
-      // Buscar console.log/warn/error/info y encontrar el paréntesis de cierre correcto
+      // Find console.log/warn/error/info and locate the correct closing parenthesis
       const consoleRegex = /\b(console\s*\.\s*(?:log|warn|error|info))\s*\(/g;
       let result = line;
       let match;
       let offset = 0;
       
       while ((match = consoleRegex.exec(line)) !== null) {
-        const methodEnd = consoleRegex.lastIndex; // posición después del (
+        const methodEnd = consoleRegex.lastIndex; // position after the (
         
-        // Encontrar el paréntesis de cierre balanceado
+        // Find the matching closing parenthesis
         let depth = 1;
         let i = methodEnd;
         while (i < line.length && depth > 0) {
@@ -140,11 +140,11 @@ export class ExecutionEngine {
     }).join('\n');
   }
 
-  // Instrumentar expresiones top-level en código TypeScript/JavaScript original
-  // Se ejecuta ANTES de transpilar para preservar números de línea
+  // Instrument top-level expressions in the original TypeScript/JavaScript code
+  // Runs BEFORE transpiling to preserve line numbers
   private instrumentTopLevelExpressions(code: string) {
     try {
-      // Usar ScriptKind.TS para soportar TypeScript
+      // Use ScriptKind.TS to support TypeScript
       const source = createSource(code, ts.ScriptKind.TS);
       const statements = source.statements;
       if (!statements.length) return code;
@@ -161,7 +161,7 @@ export class ExecutionEngine {
             .replace(/;+\s*$/, "");
           const lc = source.getLineAndCharacterOfPosition(start).line + 1;
           
-          // No instrumentar console.* (ya se instrumentó en instrumentConsoleCalls)
+          // Do not instrument console.* (already instrumented in instrumentConsoleCalls)
           if (/^console\s*\./.test(txt)) {
             out += code.slice(start, end);
           } 
@@ -183,13 +183,13 @@ export class ExecutionEngine {
     }
   }
 
-  // Detectar si es una llamada a función que probablemente no retorna valor
+  // Detect whether it is a function call that probably returns no value
   private isVoidFunctionCall(txt: string): boolean {
     const simpleCallPattern = /^[a-zA-Z_$][a-zA-Z0-9_$]*\s*\(/;
     const methodCallPattern = /^[a-zA-Z_$][a-zA-Z0-9_$]*\s*\.\s*[a-zA-Z_$][a-zA-Z0-9_$]*\s*\(/;
     
     if (simpleCallPattern.test(txt) || methodCallPattern.test(txt)) {
-      // Excepciones: constructores y funciones que típicamente retornan valor
+      // Exceptions: constructors and functions that typically return a value
       const exceptions = /^(new\s|Array|Object|String|Number|Boolean|Date|Math\.|JSON\.|parseInt|parseFloat|eval|prompt|confirm)/;
       if (!exceptions.test(txt)) {
         return true;
@@ -200,32 +200,32 @@ export class ExecutionEngine {
 
   private wrap(code: string): { wrapped: string; userStartLine: number } {
     const normalized = this.normalizeForDeclarations(code);
-    // La instrumentación de console.log y expresiones ya se hizo antes de transpilar (en run())
+    // console.log and expression instrumentation already happened before transpiling (in run())
     const USER_START = "/*__USER_CODE_START__*/";
     
     let withGuards = normalized;
     
     // 1. Inyectar guard en while loops
-    // Solo reemplazar si el while tiene un cuerpo (seguido de { o una statement)
+    // Only replace if the while has a body (followed by { or a statement)
     withGuards = withGuards.replace(
       /\bwhile\s*\(([^)]*)\)\s*(\{|[^;\s])/g, 
       (match, cond, body) => `while((__loopGuard()) && (${cond})) ${body}`
     );
-    // Manejar while sin cuerpo explícito (while(cond);)
+    // Handle a while with no explicit body (while(cond);)
     withGuards = withGuards.replace(
       /\bwhile\s*\(([^)]*)\)\s*;/g,
       (match, cond) => `while((__loopGuard()) && (${cond}));`
     );
     
     // 2. Inyectar guard en for...in/of loops
-    // Usamos una función para encontrar el paréntesis de cierre correcto (manejando arrays/objetos anidados)
+    // Use a function to find the correct closing parenthesis (handling nested arrays/objects)
     withGuards = this.injectForInOfGuards(withGuards);
     
-    // 3. Inyectar guard en for clásico (init; cond; incr)
+    // 3. Inject a guard into the classic for (init; cond; incr)
     withGuards = withGuards.replace(
       /\bfor\s*\(([^;]+);([^;]*);([^)]*)\)/g, 
       (_m, init, cond, incr) => {
-        // Verificar que no sea un for...in/of mal capturado
+        // Make sure it is not a wrongly captured for...in/of
         if (/\b(in|of)\b/.test(init)) return _m;
         const c = (cond || "").trim();
         const gc = c ? `(__loopGuard()) && (${c})` : `(__loopGuard()) && true`;
@@ -249,7 +249,7 @@ try { __original(); } catch(e){ throw e; }
 //# sourceURL=playground.js
 `;
     const wrapped = `${prefix}${withGuards}\n${suffix}`.trim();
-    const userStartLine = prefix.split("\n").length; // primera línea del usuario (1-based)
+    const userStartLine = prefix.split("\n").length; // first user line (1-based)
     return { wrapped, userStartLine };
   }
 
@@ -259,7 +259,7 @@ try { __original(); } catch(e){ throw e; }
       return;
     }
     
-    // Detectar loops sin cuerpo (ej: while(true) solo)
+    // Detect loops with no body (e.g. a bare while(true))
     const loopWithoutBody = this.detectLoopWithoutBody(rawCode);
     if (loopWithoutBody) {
       sink("error", [this.formatLoopError(rawCode, loopWithoutBody)]);
@@ -272,7 +272,7 @@ try { __original(); } catch(e){ throw e; }
     this.abortCtrl = abortCtrl;
 
     const isTS = this.isTS(rawCode);
-    // Instrumentar ANTES de transpilar para preservar números de línea originales
+    // Instrument BEFORE transpiling to preserve the original line numbers
     const withConsoleInstrumented = this.instrumentConsoleCalls(rawCode);
     const withExpressionsInstrumented = this.instrumentTopLevelExpressions(withConsoleInstrumented);
     const code = isTS ? transpileTS(withExpressionsInstrumented) : withExpressionsInstrumented;
@@ -298,7 +298,7 @@ try { __original(); } catch(e){ throw e; }
             return;
           }
           
-          // Extraer línea del primer argumento si es nuestro marcador
+          // Extract the line from the first argument if it is our marker
           let lineNo: number | undefined;
           let realArgs = args;
           if (args[0] && typeof args[0] === "object" && "__line" in args[0]) {
@@ -351,7 +351,7 @@ try { __original(); } catch(e){ throw e; }
       if (abortCtrl.signal.aborted) return;
       for (const l of logs) sink(l.type, l.args);
     } catch (e) {
-      const err = e as any; // si querés trabajarlo como any
+      const err = e as any; // if you want to treat it as any
       sink("error", [this.friendly(err, rawCode, userStartLine)]);
     } finally {
       clearTimeout(timeout);
@@ -378,7 +378,7 @@ try { __original(); } catch(e){ throw e; }
       return `${errorName}: ${translatedMsg}`;
     }
 
-    // Intentar extraer ubicación del error
+    // Try to extract the error location
     const wrappedLoc = this.extractLocation(error);
     const mapped = userStartLine ? this.mapWrappedToRaw(wrappedLoc, userStartLine) : null;
     const loc = mapped || wrappedLoc;
@@ -412,7 +412,7 @@ try { __original(); } catch(e){ throw e; }
       return `ReferenceError: '${varName}' is not defined`;
     }
 
-    // Redeclaración de variable
+    // Variable redeclaration
     const redecl = msg.match(/Identifier ['"]?([A-Za-z_$][\w$]*)['"]? has already been declared/);
     if (redecl) {
       const name = redecl[1];
@@ -427,7 +427,7 @@ try { __original(); } catch(e){ throw e; }
       }
     }
 
-    // Error de sintaxis - buscar token problemático
+    // Syntax error - find the problematic token
     if (msg.includes("Unexpected token") || msg.includes("Unexpected end")) {
       const syntaxLoc = this.findSyntaxErrorLocation(rawCode, msg);
       if (syntaxLoc) {
@@ -440,11 +440,11 @@ try { __original(); } catch(e){ throw e; }
       }
     }
 
-    // Fallback genérico
+    // Generic fallback
     return `${errorName}: ${msg}`;
   }
 
-  // Encontrar la ubicación de un loop (while, for)
+  // Find the location of a loop (while, for)
   private findLoopLocation(code: string): { line: number; column: number } | null {
     const lines = code.split('\n');
     for (let i = 0; i < lines.length; i++) {
@@ -456,7 +456,7 @@ try { __original(); } catch(e){ throw e; }
     return null;
   }
 
-  // Encontrar uso de una variable
+  // Find a variable usage
   private findVariableUsage(code: string, varName: string): { line: number; column: number } | null {
     const lines = code.split('\n');
     const regex = new RegExp(`\\b${varName}\\b`);
@@ -469,7 +469,7 @@ try { __original(); } catch(e){ throw e; }
     return null;
   }
 
-  // Encontrar última declaración de variable
+  // Find the last variable declaration
   private findLastDeclaration(code: string, name: string): { line: number; column: number } | null {
     const lines = code.split('\n');
     const declRx = new RegExp(`\\b(?:const|let|var)\\s+${name}\\b`);
@@ -483,14 +483,14 @@ try { __original(); } catch(e){ throw e; }
     return result;
   }
 
-  // Encontrar ubicación de error de sintaxis
+  // Find the syntax error location
   private findSyntaxErrorLocation(code: string, msg: string): { line: number; column: number } | null {
-    // Intentar extraer (line:column) del mensaje
+    // Try to extract (line:column) from the message
     const locMatch = msg.match(/\((\d+):(\d+)\)/);
     if (locMatch) {
       return { line: parseInt(locMatch[1]), column: parseInt(locMatch[2]) };
     }
-    // Si no hay ubicación, apuntar a la última línea no vacía
+    // If there is no location, point to the last non-empty line
     const lines = code.split('\n');
     for (let i = lines.length - 1; i >= 0; i--) {
       if (lines[i].trim()) {
@@ -502,24 +502,24 @@ try { __original(); } catch(e){ throw e; }
 
   private extractLocation(error: any): { line?: number; column?: number } {
     const st = String(error?.stack || "");
-    // Preferir frames que apunten a nuestro script nombrado
+    // Prefer frames pointing at our named script
     const re = /playground\.js:(\d+):(\d+)/g;
     let m: RegExpExecArray | null;
     let last: RegExpExecArray | null = null;
     while ((m = re.exec(st))) last = m;
     if (last) return { line: Number(last[1]), column: Number(last[2]) };
 
-    // 1) Vía propiedades directas
+    // 1) Via direct properties
     const ln = Number((error?.lineNumber ?? error?.line ?? error?.loc?.line));
     const cn = Number((error?.columnNumber ?? error?.column ?? error?.loc?.column));
     if (Number.isFinite(ln) && Number.isFinite(cn)) return { line: ln, column: cn };
 
-    // 2) Mensaje con patrón "(line:column)"
+    // 2) Message with a "(line:column)" pattern
     const msg = String(error?.message || "");
     const mm = msg.match(/\((\d+):(\d+)\)/);
     if (mm) return { line: Number(mm[1]), column: Number(mm[2]) };
 
-    // 3) Stack genérico con patrón ":line:column"
+    // 3) Generic stack with a ":line:column" pattern
     const s = st.match(/:(\d+):(\d+)\b/);
     if (s) return { line: Number(s[1]), column: Number(s[2]) };
 
@@ -531,22 +531,22 @@ try { __original(); } catch(e){ throw e; }
     userStartLine: number
   ): { line: number; column: number } | null {
     if (!loc?.line || !loc?.column) return null;
-    const rawLine = loc.line - userStartLine + 1; // convertir desde inicio del bloque usuario
+    const rawLine = loc.line - userStartLine + 1; // convert from the start of the user block
     if (rawLine < 1) return null;
     return { line: rawLine, column: loc.column };
   }
 
-  // Detectar loops sin cuerpo (while(true), for(...) sin {})
+  // Detect loops with no body (while(true), for(...) without {})
   private detectLoopWithoutBody(code: string): { type: string; line: number; column: number } | null {
     const lines = code.split('\n');
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
       const trimmed = line.trim();
       
-      // Detectar while(...) o for(...) al final de línea sin cuerpo
+      // Detect while(...) or for(...) at end of line with no body
       const whileMatch = trimmed.match(/^(while\s*\([^)]+\))\s*$/);
       if (whileMatch) {
-        // Verificar si la siguiente línea tiene el cuerpo
+        // Check whether the next line holds the body
         const nextLine = lines[i + 1]?.trim() || '';
         if (!nextLine.startsWith('{') && !nextLine.match(/^[a-zA-Z_$]/)) {
           return { type: 'while', line: i + 1, column: (line.indexOf('while') || 0) + 1 };
@@ -562,7 +562,7 @@ try { __original(); } catch(e){ throw e; }
     return null;
   }
 
-  // Formatear error de loop sin cuerpo
+  // Format the bodyless-loop error
   private formatLoopError(code: string, loc: { type: string; line: number; column: number }): string {
     const msg = loc.type === 'while'
       ? `SyntaxError: ${t('infiniteLoopWithoutBody')}`

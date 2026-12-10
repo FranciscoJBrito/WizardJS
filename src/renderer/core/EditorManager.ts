@@ -25,7 +25,7 @@ export class EditorManager {
       theme: s.theme,
       fontSize: s.fontSize,
       fontFamily: s.fontFamily,
-      lineHeight: 24, // Aumentar line-height para mejor legibilidad
+      lineHeight: 24, // Increase line-height for better readability
       minimap: { enabled: s.minimap },
       scrollBeyondLastLine: false,
       automaticLayout: true,

@@ -1,6 +1,6 @@
 /**
- * Módulo para manejar el redimensionamiento de paneles split
- * Usa event delegation para funcionar con paneles creados dinámicamente
+ * Module for handling split-panel resizing
+ * Uses event delegation so it works with dynamically created panels
  */
 
 let isResizing = false;
@@ -12,7 +12,7 @@ let leftStartWidth = 0;
 let rightStartWidth = 0;
 
 export function mountSplitResizer() {
-  // Usar event delegation en el document
+  // Use event delegation on the document
   document.addEventListener('mousedown', (e: MouseEvent) => {
     const target = e.target as HTMLElement;
     const divider = target.closest('.split-divider') as HTMLElement;
@@ -45,7 +45,7 @@ export function mountSplitResizer() {
     const newLeftWidth = leftStartWidth + deltaX;
     const newRightWidth = rightStartWidth - deltaX;
     
-    // Límites mínimos
+    // Minimum limits
     const minWidth = 200;
     
     if (newLeftWidth >= minWidth && newRightWidth >= minWidth) {
