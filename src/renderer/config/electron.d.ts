@@ -1,6 +1,7 @@
 // Tipos para la API expuesta por el preload script
 export interface ElectronAPI {
   getVersion: () => Promise<string>;
+  setLanguage: (language: string) => void;
   onMenuNewFile: (callback: () => void) => void;
   onMenuOpenFile: (callback: () => void) => void;
   onMenuSaveFile: (callback: () => void) => void;

@@ -6,6 +6,7 @@ import { MakerRpm } from '@electron-forge/maker-rpm';
 import { VitePlugin } from '@electron-forge/plugin-vite';
 import { FusesPlugin } from '@electron-forge/plugin-fuses';
 import { FuseV1Options, FuseVersion } from '@electron/fuses';
+import pkg from './package.json';
 
 const config: ForgeConfig = {
   packagerConfig: {
@@ -30,7 +31,7 @@ const config: ForgeConfig = {
     new MakerSquirrel({
       name: 'WizardJS',
       setupIcon: './build/icon.ico',
-      setupExe: 'WizardJS-Setup-${version}.exe'
+      setupExe: `WizardJS-Setup-${pkg.version}.exe`
     }),
     
     // Linux DEB (Debian/Ubuntu)

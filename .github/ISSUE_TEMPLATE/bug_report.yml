@@ -1,0 +1,50 @@
+name: Bug report
+description: Something isn't working as expected
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: Thanks for taking the time to report a bug! Please check the [existing issues](https://github.com/FranciscoJBrito/WizardJS/issues) first to avoid duplicates.
+  - type: textarea
+    id: description
+    attributes:
+      label: What happened?
+      description: A clear description of the bug and what you expected to happen instead.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the code you ran if the bug is related to execution or output.
+      placeholder: |
+        1. Open a new tab
+        2. Run this code: ...
+        3. See the output
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: WizardJS version
+      description: You can find it in Help → About WizardJS.
+      placeholder: e.g. 1.1.1
+    validations:
+      required: true
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - macOS (Apple Silicon)
+        - macOS (Intel)
+        - Windows
+        - Linux
+    validations:
+      required: true
+  - type: textarea
+    id: extra
+    attributes:
+      label: Screenshots or additional context
+      description: Optional. Screenshots, error messages, or anything else that helps.

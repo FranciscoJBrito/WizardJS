@@ -53,8 +53,7 @@
     "@types/electron-squirrel-startup": "^1.0.2",
     "@typescript-eslint/eslint-plugin": "^5.62.0",
     "@typescript-eslint/parser": "^5.62.0",
-    "electron": "38.0.0",
-    "electron-icon-maker": "^0.0.5",
+    "electron": "^45.6.1",
     "eslint": "^8.57.1",
     "eslint-plugin-import": "^2.32.0",
     "typescript": "^5.9.3",
@@ -62,8 +61,8 @@
   },
   "dependencies": {
     "electron-squirrel-startup": "^1.0.1",
-    "i18next": "^25.7.1",
-    "i18next-http-backend": "^3.0.2",
+    "i18next": "^26.7.2",
+    "i18next-http-backend": "^4.1.2",
     "monaco-editor": "^0.52.2",
     "vite-plugin-monaco-editor": "^1.1.0"
   }

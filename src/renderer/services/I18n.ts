@@ -22,11 +22,12 @@ export function mountLanguageHandler() {
 
   const store = new SettingsStore();
   const initialLanguage = store.load().language ?? 'en';
+  window.electronAPI?.setLanguage(initialLanguage);
 
   const config: InitOptions = {
       fallbackLng: 'en',
       lng: initialLanguage,
-      debug: true,
+      debug: process.env.NODE_ENV === 'development',
       backend: {
         loadPath: './locales/{{lng}}/{{ns}}.json',
       }
@@ -56,6 +57,8 @@ export function mountLanguageHandler() {
       changeLanguage(selectedLanguage, () => {
         updateContent();
       });
+
+      window.electronAPI?.setLanguage(selectedLanguage);
 
       store.save({
         'language': selectedLanguage,

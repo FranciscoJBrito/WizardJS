@@ -31,6 +31,7 @@ export class EditorManager {
       automaticLayout: true,
       tabSize: s.tabSize,
       insertSpaces: true,
+      detectIndentation: false,
       wordWrap: s.wordWrap ? "on" : "off",
       lineNumbers: s.lineNumbers ? "on" : "off",
       renderWhitespace: "selection",
