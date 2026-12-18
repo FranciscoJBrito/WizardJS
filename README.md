@@ -9,7 +9,7 @@
   
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
   [![Electron](https://img.shields.io/badge/Electron-Latest-blue.svg)](https://electronjs.org/)
-  [![TypeScript](https://img.shields.io/badge/TypeScript-5.0-blue.svg)](https://www.typescriptlang.org/)
+  [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-blue.svg)](https://www.typescriptlang.org/)
   [![Monaco Editor](https://img.shields.io/badge/Monaco-VS%20Code%20Editor-blue.svg)](https://microsoft.github.io/monaco-editor/)
   
 </div>
@@ -25,9 +25,9 @@
 - **Real-time transpilation** without configuration
 
 ### Advanced Customization
-- **Multiple themes**: GitHub Dark, Tomorrow Night Bright
+- **Multiple themes**: GitHub Dark, Tomorrow Night Bright, Ayu Dark, Ayu Mirage, Ayu Light
 - **5 professional fonts**: JetBrains Mono, Fira Code, Consolas, Monaco, Menlo
-- **Multi-language**: English & Spanish
+- **Multi-language**: English, Spanish, German and Swiss German
 - **Persistent configuration** in real-time
 
 ### World-Class Editor
@@ -39,9 +39,9 @@
 
 ### Intelligent Execution
 - **Smart auto-run** - Only executes complete code
-- **Security system** with timeouts and limits
-- **Complete sandbox** for isolated execution
-- **Detailed timestamps** and log types
+- **Safety limits** - loop guard, timeout and output limit
+- **Basic code guards** - code that uses network, storage, DOM or `eval` APIs is not run
+- **Line-numbered output** with log types
 
 ### User Experience
 - **Multi-tab support** with independent editors
@@ -60,9 +60,9 @@ Get the latest release for your platform:
 |----------|----------|
 | **macOS (Apple Silicon)** | [WizardJS-macOS-AppleSilicon.zip](https://github.com/FranciscoJBrito/WizardJS/releases/latest) |
 | **macOS (Intel)** | [WizardJS-macOS-Intel.zip](https://github.com/FranciscoJBrito/WizardJS/releases/latest) |
-| **Windows** | [WizardJS-Setup.exe](https://github.com/FranciscoJBrito/WizardJS/releases/latest) |
-| **Linux (Debian/Ubuntu)** | [wizardjs.deb](https://github.com/FranciscoJBrito/WizardJS/releases/latest) |
-| **Linux (RedHat/Fedora)** | [wizardjs.rpm](https://github.com/FranciscoJBrito/WizardJS/releases/latest) |
+| **Windows** | [WizardJS-Setup-x.y.z.exe](https://github.com/FranciscoJBrito/WizardJS/releases/latest) |
+| **Linux (Debian/Ubuntu)** | [wizardjs_x.y.z_amd64.deb](https://github.com/FranciscoJBrito/WizardJS/releases/latest) |
+| **Linux (RedHat/Fedora)** | [wizardjs-x.y.z-1.x86_64.rpm](https://github.com/FranciscoJBrito/WizardJS/releases/latest) |
 
 ### macOS Installation
 
@@ -152,10 +152,10 @@ npm run clean
 | **Execute** | `⌘R` / `Ctrl+R` | Runs the current code |
 | **Stop** | `⌘.` / `Ctrl+.` | Stops code execution |
 | **Save** | `⌘S` / `Ctrl+S` | Saves the current file |
+| **New File** | `⌘N` / `Ctrl+N` | Creates a new file in a new tab |
 | **New Tab** | `⌘T` / `Ctrl+T` | Creates a new tab |
 | **Open** | `⌘O` / `Ctrl+O` | Opens an existing file |
 | **Clear** | `⌘K` / `Ctrl+K` | Clears the output |
-| **Settings** | `⌘,` / `Ctrl+,` | Opens the settings panel |
 
 ## Technology Stack
 
@@ -174,7 +174,7 @@ npm run clean
 ### Transpilation & Execution
 - **TypeScript Compiler** - Official transpiler
 - **Monaco TypeScript Worker** - IntelliSense
-- **Sandbox Execution** - Secure execution
+- **Guarded Execution** - Code guards and safety limits (runs in the app's renderer, not an isolated sandbox)
 - **Auto-run Intelligence** - Complete code detection
 
 ## Project Structure
@@ -182,7 +182,9 @@ npm run clean
 ```
 wizardjs/
 ├── src/
-│   ├── main.ts                    # Electron main process
+│   ├── main.ts                     # Electron main process
+│   ├── mainI18n.ts                 # Translations for native dialogs
+│   ├── updateChecker.ts            # Checks GitHub for new releases
 │   ├── preload.ts                  # Preload script
 │   ├── index.css                   # Application styles
 │   └── renderer/
@@ -192,6 +194,7 @@ wizardjs/
 │       ├── core/
 │       │   ├── EditorManager.ts    # Monaco editor management
 │       │   ├── ExecutionEngine.ts  # Code execution engine
+│       │   ├── MonacoConfig.ts     # Monaco TypeScript/JavaScript setup
 │       │   ├── TabsManager.ts      # Tab state management
 │       │   └── Themes.ts           # Editor themes
 │       ├── ui/
@@ -208,7 +211,10 @@ wizardjs/
 │       │   └── tsHelpers.ts        # TypeScript helpers
 │       └── config/
 │           ├── constants.ts        # App constants
+│           ├── electron.d.ts       # Preload API types
 │           └── types.ts            # TypeScript types
+├── public/
+│   └── locales/                    # Translations (en, es, de, de_CH)
 ├── index.html                      # Main HTML structure
 ├── package.json                    # Dependencies and scripts
 └── forge.config.ts                 # Electron Forge configuration
@@ -249,7 +255,8 @@ This project is under the MIT License. See the `LICENSE` file for more details.
   
   **Have an idea?** → [Start a discussion](https://github.com/FranciscoJBrito/WizardJS/discussions)
   
-  **Want to contribute?** → [Contribution guide](https://github.com/FranciscoJBrito/WizardJS/blob/main/CONTRIBUTING.md)
+  **Want to contribute?** → [Contribution guide](https://github.com/FranciscoJBrito/WizardJS/blob/develop/CONTRIBUTING.md)
+
   ---
   
   ### Project Status
