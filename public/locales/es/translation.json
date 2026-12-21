@@ -31,6 +31,7 @@
     "tabsLC": "espacios",
     "wordWrap": "Ajuste de línea automático",
     "minimap": "Mostrar minimap",
+    "compactOutput": "Salida de depuración compacta",
     "autoRun": "Auto-ejecución en tiempo real",
     "shortcuts": "Atajos de teclado",
     "runCode": "Ejecutar código",
