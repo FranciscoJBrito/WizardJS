@@ -156,6 +156,7 @@ npm run clean
 | **New Tab** | `⌘T` / `Ctrl+T` | Creates a new tab |
 | **Open** | `⌘O` / `Ctrl+O` | Opens an existing file |
 | **Clear** | `⌘K` / `Ctrl+K` | Clears the output |
+| **Settings** | `⌘,` / `Ctrl+,` | Opens the settings panel |
 
 ## Technology Stack
 

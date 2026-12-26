@@ -21,6 +21,10 @@ export function mountSettingsUI(
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && $("settingsPanel")?.classList.contains("open"))
       $("settingsPanel")?.classList.remove("open");
+    else if ((e.metaKey || e.ctrlKey) && e.key === ",") {
+      e.preventDefault();
+      $("settingsPanel")?.classList.add("open");
+    }
   });
 
   const s = store.get();
