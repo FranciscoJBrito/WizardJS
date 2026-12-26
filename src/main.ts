@@ -2,7 +2,7 @@ import { app, BrowserWindow, Menu, shell, ipcMain } from 'electron';
 import path from 'node:path';
 import started from 'electron-squirrel-startup';
 import { checkForUpdates } from './updateChecker';
-import { loadTranslations } from './mainI18n';
+import { loadTranslations, t } from './mainI18n';
 
 // Handle creating/removing shortcuts on Windows when installing/uninstalling.
 if (started) {
@@ -61,22 +61,22 @@ const createMenu = () => {
     ...(isMac ? [{
       label: app.getName(),
       submenu: [
-        { role: 'about' },
+        { role: 'about', label: t('menu.about') },
         { type: 'separator' },
-        { role: 'services' },
+        { role: 'services', label: t('menu.services') },
         { type: 'separator' },
-        { role: 'hide' },
-        { role: 'hideothers' },
-        { role: 'unhide' },
+        { role: 'hide', label: t('menu.hide') },
+        { role: 'hideothers', label: t('menu.hideOthers') },
+        { role: 'unhide', label: t('menu.unhide') },
         { type: 'separator' },
-        { role: 'quit' }
+        { role: 'quit', label: t('menu.quit') }
       ]
     }] : []),
     {
-      label: 'File',
+      label: t('menu.file'),
       submenu: [
         {
-          label: 'New',
+          label: t('menu.new'),
           accelerator: 'CmdOrCtrl+N',
           click: () => {
             // Send message to renderer to create new file
@@ -84,63 +84,63 @@ const createMenu = () => {
           }
         },
         {
-          label: 'Open...',
+          label: t('menu.open'),
           accelerator: 'CmdOrCtrl+O',
           click: () => {
             BrowserWindow.getFocusedWindow()?.webContents.send('menu-open-file');
           }
         },
         {
-          label: 'Save',
+          label: t('menu.save'),
           accelerator: 'CmdOrCtrl+S',
           click: () => {
             BrowserWindow.getFocusedWindow()?.webContents.send('menu-save-file');
           }
         },
         { type: 'separator' },
-        isMac ? { role: 'close' } : { role: 'quit' }
+        isMac ? { role: 'close', label: t('menu.close') } : { role: 'quit', label: t('menu.quit') }
       ]
     },
     {
-      label: 'Edit',
+      label: t('menu.edit'),
       submenu: [
-        { role: 'undo' },
-        { role: 'redo' },
+        { role: 'undo', label: t('menu.undo') },
+        { role: 'redo', label: t('menu.redo') },
         { type: 'separator' },
-        { role: 'cut' },
-        { role: 'copy' },
-        { role: 'paste' },
+        { role: 'cut', label: t('menu.cut') },
+        { role: 'copy', label: t('menu.copy') },
+        { role: 'paste', label: t('menu.paste') },
         ...(isMac ? [
-          { role: 'pasteAndMatchStyle' },
-          { role: 'delete' },
-          { role: 'selectAll' },
+          { role: 'pasteAndMatchStyle', label: t('menu.pasteAndMatchStyle') },
+          { role: 'delete', label: t('menu.delete') },
+          { role: 'selectAll', label: t('menu.selectAll') },
           { type: 'separator' },
           {
-            label: 'Speech',
+            label: t('menu.speech'),
             submenu: [
-              { role: 'startSpeaking' },
-              { role: 'stopSpeaking' }
+              { role: 'startSpeaking', label: t('menu.startSpeaking') },
+              { role: 'stopSpeaking', label: t('menu.stopSpeaking') }
             ]
           }
         ] : [
-          { role: 'delete' },
+          { role: 'delete', label: t('menu.delete') },
           { type: 'separator' },
-          { role: 'selectAll' }
+          { role: 'selectAll', label: t('menu.selectAll') }
         ])
       ]
     },
     {
-      label: 'Code',
+      label: t('menu.code'),
       submenu: [
         {
-          label: 'Run',
+          label: t('menu.run'),
           accelerator: 'CmdOrCtrl+R',
           click: () => {
             BrowserWindow.getFocusedWindow()?.webContents.send('menu-run-code');
           }
         },
         {
-          label: 'Clear Output',
+          label: t('menu.clearOutput'),
           accelerator: 'CmdOrCtrl+K',
           click: () => {
             BrowserWindow.getFocusedWindow()?.webContents.send('menu-clear-output');
@@ -149,69 +149,70 @@ const createMenu = () => {
       ]
     },
     {
-      label: 'View',
+      label: t('menu.view'),
       submenu: [
-        { role: 'reload' },
-        { role: 'forceReload' },
-        { role: 'toggleDevTools' },
+        { role: 'reload', label: t('menu.reload') },
+        { role: 'forceReload', label: t('menu.forceReload') },
+        { role: 'toggleDevTools', label: t('menu.toggleDevTools') },
         { type: 'separator' },
-        { role: 'resetZoom' },
-        { role: 'zoomIn' },
-        { role: 'zoomOut' },
+        { role: 'resetZoom', label: t('menu.resetZoom') },
+        { role: 'zoomIn', label: t('menu.zoomIn') },
+        { role: 'zoomOut', label: t('menu.zoomOut') },
         { type: 'separator' },
-        { role: 'togglefullscreen' }
+        { role: 'togglefullscreen', label: t('menu.toggleFullscreen') }
       ]
     },
     {
-      label: 'Window',
+      label: t('menu.window'),
       submenu: [
-        { role: 'minimize' },
-        { role: 'close' },
+        { role: 'minimize', label: t('menu.minimize') },
+        { role: 'close', label: t('menu.close') },
         ...(isMac ? [
           { type: 'separator' },
-          { role: 'front' },
+          { role: 'front', label: t('menu.front') },
           { type: 'separator' },
-          { role: 'window' }
+          { role: 'window', label: t('menu.window') }
         ] : [
-          { role: 'close' }
+          { role: 'close', label: t('menu.close') }
         ])
       ]
     },
     {
       role: 'help',
+      label: t('menu.help'),
       submenu: [
         {
-          label: 'About WizardJS',
+          label: t('menu.aboutWizardJS'),
           click: () => {
             BrowserWindow.getFocusedWindow()?.webContents.send('menu-about');
           }
         },
         {
-          label: 'Check for Updates...',
+          label: t('menu.checkForUpdates'),
           click: () => checkForUpdates({ interactive: true }),
         },
         { type: 'separator' },
         {
-          label: 'Report a Bug',
+          label: t('menu.reportBug'),
           click: async () => {
             await shell.openExternal('https://github.com/FranciscoJBrito/WizardJS/issues/new?template=bug_report.yml');
           }
         },
         {
-          label: 'Ask a Question',
+          label: t('menu.askQuestion'),
           click: async () => {
             await shell.openExternal('https://github.com/FranciscoJBrito/WizardJS/discussions');
           }
         },
         {
-          label: 'Support the Project',
+          label: t('menu.supportProject'),
           click: async () => {
             await shell.openExternal('https://buymeacoffee.com/franciscoBrito');
           }
         },
         { type: 'separator' },
         {
-          label: 'Learn More',
+          label: t('menu.learnMore'),
           click: async () => {
             await shell.openExternal('https://github.com/FranciscoJBrito/WizardJS');
           }
@@ -233,6 +234,7 @@ app.on('ready', () => {
   ipcMain.on('app:set-language', (_event, language: unknown) => {
     if (typeof language === 'string') {
       loadTranslations(language);
+      createMenu();
     }
   });
 
