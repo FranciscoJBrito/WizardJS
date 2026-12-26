@@ -31,6 +31,7 @@
     "tabsLC": "tabs",
     "wordWrap": "Word Wrap",
     "minimap": "Show Minimap",
+    "compactOutput": "Compact Debug Output",
     "autoRun": "Real-time Auto-execution",
     "shortcuts": "Keyboard Shortcuts",
     "runCode": "Run code",
