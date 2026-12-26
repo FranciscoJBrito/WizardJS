@@ -505,9 +505,15 @@ canvas.decorationsOverviewRuler {
 /* Filas del output - altura exacta igual al editor */
 .output-line {
   display: flex;
-  align-items: center;
-  height: var(--editor-line-height, 24px);
+  align-items: flex-start;
+  height: auto;
   min-height: var(--editor-line-height, 24px);
+}
+
+.output-line[data-line-number] {
+  border-top: 1px solid var(--theme-border);
+  margin-top: 12px;
+  padding-top: 12px;
 }
 
 .output-lno {
@@ -522,9 +528,9 @@ canvas.decorationsOverviewRuler {
 
 .output-content {
   flex: 1;
-  white-space: pre;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* Colores por tipo de dato */

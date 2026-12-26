@@ -137,10 +137,16 @@ function renderOutput(container: HTMLElement, tabId: string) {
   
   // Obtener la línea máxima
   const maxLine = outputs.size > 0 ? Math.max(...outputs.keys()) : 0;
-  
+  const dataAttributeCounterArr = []
   for (let i = 1; i <= maxLine; i++) {
+    if (!outputs.has(i)) continue;
+    dataAttributeCounterArr.push(i);
     const row = document.createElement("div");
     row.className = "output-line";
+    const firstItem = dataAttributeCounterArr[0];
+    if(i !== firstItem){
+      row.setAttribute("data-line-number", String(i));
+    }
     
     const lno = document.createElement("span");
     lno.className = "output-lno";
