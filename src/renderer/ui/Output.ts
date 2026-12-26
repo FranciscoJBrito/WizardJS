@@ -39,7 +39,7 @@ function stringifyWithType(val: any): OutputItem {
 
 // Estado para acumular outputs en la misma línea
 const lineOutputs = new Map<string, Map<number, OutputItem[]>>();
-let lastResultLine = new Map<string, number>();
+const lastResultLine = new Map<string, number>();
 
 export function appendOutput(tabId: string, type: string, args: any[]) {
   const c = document.querySelector(
