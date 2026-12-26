@@ -25,7 +25,7 @@
 - **Real-time transpilation** without configuration
 
 ### Advanced Customization
-- **Multiple themes**: GitHub Dark, Tomorrow Night Bright, Ayu Dark, Ayu Mirage, Ayu Light
+- **Multiple themes**: GitHub Dark, Tomorrow Night Bright, Ayu Dark, Ayu Mirage, Ayu Light, Night Owl
 - **5 professional fonts**: JetBrains Mono, Fira Code, Consolas, Monaco, Menlo
 - **Multi-language**: English, Spanish, German and Swiss German
 - **Persistent configuration** in real-time
