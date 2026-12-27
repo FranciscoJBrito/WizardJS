@@ -57,7 +57,7 @@ export class EditorManager {
     });
     this.editors.set(tabId, editor);
     
-    // Conectar callback de cambio de contenido si existe
+    // Connect the content change callback, if there is one
     if (this.onContentChange) {
       const cb = this.onContentChange;
       editor.onDidChangeModelContent(() => cb(tabId));

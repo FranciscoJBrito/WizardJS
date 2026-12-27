@@ -113,7 +113,7 @@ export function appendOutput(tabId: string, type: string, args: any[]) {
 
 // Render the error with a code frame
 function renderError(container: HTMLElement, errorMsg: string) {
-  // Limpiar output anterior
+  // Clear previous output
   container.innerHTML = "";
   
   const errorDiv = document.createElement("div");
@@ -130,7 +130,7 @@ function renderError(container: HTMLElement, errorMsg: string) {
   msgDiv.textContent = mainMessage;
   errorDiv.appendChild(msgDiv);
   
-  // Code frame si existe
+  // Code frame, if there is one
   if (codeFrame) {
     const frameDiv = document.createElement("pre");
     frameDiv.className = "output-error-frame";
@@ -145,7 +145,7 @@ function renderOutput(container: HTMLElement, tabId: string) {
   const outputs = lineOutputs.get(tabId);
   if (!outputs) return;
   
-  // Limpiar y re-renderizar
+  // Clear and re-render
   container.innerHTML = "";
 
   // Compact: only lines that printed something; otherwise one row per line up to the last
@@ -194,7 +194,7 @@ export function clearOutput(tabId: string) {
   ) as HTMLElement | null;
   if (c) c.innerHTML = "";
   
-  // Limpiar estado
+  // Clear state
   lineOutputs.delete(tabId);
   lastResultLine.delete(tabId);
 }

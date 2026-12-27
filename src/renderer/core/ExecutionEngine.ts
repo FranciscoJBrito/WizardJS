@@ -165,7 +165,7 @@ export class ExecutionEngine {
           if (/^console\s*\./.test(txt)) {
             out += code.slice(start, end);
           } 
-          // No instrumentar llamadas a funciones simples (evitar undefined)
+          // Do not instrument simple function calls (avoids printing undefined)
           else if (this.isVoidFunctionCall(txt)) {
             out += code.slice(start, end);
           } else {
@@ -205,7 +205,7 @@ export class ExecutionEngine {
     
     let withGuards = normalized;
     
-    // 1. Inyectar guard en while loops
+    // 1. Inject a guard into while loops
     // Only replace if the while has a body (followed by { or a statement)
     withGuards = withGuards.replace(
       /\bwhile\s*\(([^)]*)\)\s*(\{|[^;\s])/g, 
@@ -217,7 +217,7 @@ export class ExecutionEngine {
       (match, cond) => `while((__loopGuard()) && (${cond}));`
     );
     
-    // 2. Inyectar guard en for...in/of loops
+    // 2. Inject a guard into for...in/of loops
     // Use a function to find the correct closing parenthesis (handling nested arrays/objects)
     withGuards = this.injectForInOfGuards(withGuards);
     
@@ -266,7 +266,7 @@ try { __original(); } catch(e){ throw e; }
       return;
     }
     
-    // abort anterior
+    // Abort the previous run
     this.abortCtrl?.abort();
     const abortCtrl = new AbortController();
     this.abortCtrl = abortCtrl;
@@ -351,7 +351,7 @@ try { __original(); } catch(e){ throw e; }
       if (abortCtrl.signal.aborted) return;
       for (const l of logs) sink(l.type, l.args);
     } catch (e) {
-      const err = e as any; // if you want to treat it as any
+      const err = e as any;
       sink("error", [this.friendly(err, rawCode, userStartLine)]);
     } finally {
       clearTimeout(timeout);
@@ -363,7 +363,7 @@ try { __original(); } catch(e){ throw e; }
     const msg = error.message || String(error);
     const errorName = error.name || 'Error';
     
-    // Detectar error de bucle infinito (nuestro guard)
+    // Detect an infinite loop error (our guard)
     if (msg.includes('Infinite loop detected') || msg.includes('infinite loop')) {
       const translatedMsg = t('infiniteLoopDetected');
       const loopLoc = this.findLoopLocation(rawCode);
@@ -396,7 +396,7 @@ try { __original(); } catch(e){ throw e; }
       }
     }
 
-    // Buscar variable no definida
+    // Find an undefined variable
     const notDefined = msg.match(/(\w+) is not defined/);
     if (notDefined) {
       const varName = notDefined[1];
@@ -553,7 +553,7 @@ try { __original(); } catch(e){ throw e; }
         }
       }
       
-      // Detectar for incompleto
+      // Detect an incomplete for
       const forIncomplete = trimmed.match(/^for\s*(\(.*)?$/);
       if (forIncomplete && !trimmed.includes(')')) {
         return { type: 'for', line: i + 1, column: (line.indexOf('for') || 0) + 1 };

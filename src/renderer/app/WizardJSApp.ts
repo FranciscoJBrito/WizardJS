@@ -93,7 +93,7 @@ export class WizardJSApp {
 
   private setupMenuListeners() {
     const api = window.electronAPI;
-    if (!api) return; // No disponible fuera de Electron
+    if (!api) return; // Not available outside Electron
     
     api.onMenuNewFile(() => this.newFile());
     api.onMenuOpenFile(() => this.openFile());
