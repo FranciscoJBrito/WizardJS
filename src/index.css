@@ -32,6 +32,8 @@ body {
   color: var(--theme-fg);
   overflow: hidden;
   height: 100vh;
+  /* So that Select All takes the output only, not the tabs and the editor's DOM */
+  user-select: none;
 }
 
 #app {
@@ -486,6 +488,7 @@ canvas.decorationsOverviewRuler {
   width: 100%;
   height: 100%;
   overflow-y: auto;
+  user-select: text;
   background: var(--theme-panel-bg);
   color: var(--theme-fg);
   /* Sincronizado con el editor via CSS variables */
@@ -524,6 +527,7 @@ canvas.decorationsOverviewRuler {
   padding-right: 12px;
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
+  user-select: none;
 }
 
 .output-content {
