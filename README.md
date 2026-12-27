@@ -5,7 +5,7 @@
   
   **The Ultimate JavaScript & TypeScript Playground**
   
-  *Open source alternative to RunJS*
+  *Free, open source and offline, on macOS, Windows and Linux*
   
   [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
   [![Electron](https://img.shields.io/badge/Electron-Latest-blue.svg)](https://electronjs.org/)
