@@ -42,7 +42,7 @@ body {
   height: 100vh;
 }
 
-/* Contenedor workspace: sidebar + main content */
+/* Workspace container: sidebar + main content */
 .workspace {
   display: flex;
   flex: 1;
@@ -116,7 +116,7 @@ body {
   color: #ffffff;
 }
 
-/* Botón de ejecutar con estilo especial */
+/* Run button with special styling */
 #runBtn {
   color: #4ec9b0;
 }
@@ -126,7 +126,7 @@ body {
   color: #4ec9b0;
 }
 
-/* Botón de detener */
+/* Stop button */
 #stopBtn {
   color: #f85149;
 }
@@ -136,7 +136,7 @@ body {
   color: #f85149;
 }
 
-/* Divider en sidebar */
+/* Sidebar divider */
 .sidebar-divider {
   width: 24px;
   height: 1px;
@@ -168,7 +168,7 @@ body {
   pointer-events: none;
 }
 
-/* Flecha del tooltip */
+/* Tooltip arrow */
 .sidebar-btn[title]:hover::before,
 .logo[title]:hover::before {
   content: '';
@@ -232,7 +232,7 @@ canvas.decorationsOverviewRuler {
   -webkit-app-region: no-drag;
 }
 
-/* Overlay para ocultar el borde vertical de la sidebar detrás del topbar */
+/* Overlay to hide the sidebar's vertical border behind the topbar */
 .tabs-bar::before {
   content: "";
   position: absolute;
@@ -401,7 +401,7 @@ canvas.decorationsOverviewRuler {
   position: relative;
 }
 
-/* Área de click expandida invisible */
+/* Invisible expanded click area */
 .split-divider::before {
   content: '';
   position: absolute;
@@ -470,7 +470,7 @@ canvas.decorationsOverviewRuler {
   background: var(--theme-bg);
 }
 
-/* Ocultar scrollbars del editor Monaco */
+/* Hide the Monaco editor scrollbars */
 .editor-container .monaco-editor .overflow-guard,
 .editor-container .monaco-scrollable-element {
   scrollbar-width: none; /* Firefox */
@@ -491,12 +491,12 @@ canvas.decorationsOverviewRuler {
   user-select: text;
   background: var(--theme-panel-bg);
   color: var(--theme-fg);
-  /* Sincronizado con el editor via CSS variables */
+  /* Synced with the editor via CSS variables */
   font-family: var(--editor-font-family, "JetBrains Mono", "Menlo", "Monaco", monospace);
   font-size: var(--editor-font-size, 14px);
   line-height: var(--editor-line-height, 24px);
   -webkit-font-smoothing: antialiased;
-  /* Ocultar scrollbar */
+  /* Hide scrollbar */
   scrollbar-width: none; /* Firefox */
   -ms-overflow-style: none; /* IE/Edge */
 }
@@ -505,7 +505,7 @@ canvas.decorationsOverviewRuler {
   display: none;
 }
 
-/* Filas del output - altura exacta igual al editor */
+/* Output rows - exact height matching the editor */
 .output-line {
   display: flex;
   align-items: flex-start;
@@ -537,7 +537,7 @@ canvas.decorationsOverviewRuler {
   overflow-wrap: anywhere;
 }
 
-/* Colores por tipo de dato */
+/* Colors by data type */
 .output-string {
   color: var(--theme-string);
 }
@@ -605,7 +605,7 @@ canvas.decorationsOverviewRuler {
   font-weight: 500;
 }
 
-/* Settings Panel - Modal Flotante */
+/* Settings panel - floating modal */
 .settings-panel {
   position: fixed;
   top: 0;
@@ -746,7 +746,7 @@ canvas.decorationsOverviewRuler {
   margin: 0;
 }
 
-/* Input numérico para font-size */
+/* Numeric input for font-size */
 .font-size-input-wrapper {
   display: flex;
   align-items: center;

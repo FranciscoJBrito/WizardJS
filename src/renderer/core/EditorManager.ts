@@ -25,7 +25,7 @@ export class EditorManager {
       theme: s.theme,
       fontSize: s.fontSize,
       fontFamily: s.fontFamily,
-      lineHeight: 24, // Aumentar line-height para mejor legibilidad
+      lineHeight: 24, // Increase line-height for better readability
       minimap: { enabled: s.minimap },
       scrollBeyondLastLine: false,
       automaticLayout: true,
@@ -57,7 +57,7 @@ export class EditorManager {
     });
     this.editors.set(tabId, editor);
     
-    // Conectar callback de cambio de contenido si existe
+    // Connect the content change callback, if there is one
     if (this.onContentChange) {
       const cb = this.onContentChange;
       editor.onDidChangeModelContent(() => cb(tabId));

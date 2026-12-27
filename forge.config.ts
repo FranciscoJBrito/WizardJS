@@ -24,7 +24,7 @@ const config: ForgeConfig = {
   },
   rebuildConfig: {},
   makers: [
-    // macOS ZIP (por falta de Apple Developer ID)
+    // macOS ZIP (no Apple Developer ID)
     new MakerZIP({}, ['darwin']),
     
     // Windows Installer
