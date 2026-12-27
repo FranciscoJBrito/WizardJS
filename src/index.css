@@ -32,6 +32,8 @@ body {
   color: var(--theme-fg);
   overflow: hidden;
   height: 100vh;
+  /* So that Select All takes the output only, not the tabs and the editor's DOM */
+  user-select: none;
 }
 
 #app {
@@ -486,6 +488,7 @@ canvas.decorationsOverviewRuler {
   width: 100%;
   height: 100%;
   overflow-y: auto;
+  user-select: text;
   background: var(--theme-panel-bg);
   color: var(--theme-fg);
   /* Synced with the editor via CSS variables */
@@ -505,9 +508,15 @@ canvas.decorationsOverviewRuler {
 /* Output rows - exact height matching the editor */
 .output-line {
   display: flex;
-  align-items: center;
-  height: var(--editor-line-height, 24px);
+  align-items: flex-start;
+  height: auto;
   min-height: var(--editor-line-height, 24px);
+}
+
+.output-line[data-line-number] {
+  border-top: 1px solid var(--theme-border);
+  margin-top: 12px;
+  padding-top: 12px;
 }
 
 .output-lno {
@@ -518,13 +527,14 @@ canvas.decorationsOverviewRuler {
   padding-right: 12px;
   flex-shrink: 0;
   font-variant-numeric: tabular-nums;
+  user-select: none;
 }
 
 .output-content {
   flex: 1;
-  white-space: pre;
-  overflow: hidden;
-  text-overflow: ellipsis;
+  min-width: 0;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
 }
 
 /* Colors by data type */

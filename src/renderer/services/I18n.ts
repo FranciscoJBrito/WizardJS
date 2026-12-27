@@ -22,6 +22,7 @@ export function mountLanguageHandler() {
 
   const store = new SettingsStore();
   const initialLanguage = store.load().language ?? 'en';
+  window.electronAPI?.setLanguage(initialLanguage);
 
   const config: InitOptions = {
       fallbackLng: 'en',
@@ -56,6 +57,8 @@ export function mountLanguageHandler() {
       changeLanguage(selectedLanguage, () => {
         updateContent();
       });
+
+      window.electronAPI?.setLanguage(selectedLanguage);
 
       store.save({
         'language': selectedLanguage,

@@ -6,11 +6,11 @@ import path from 'node:path';
 
 let translations: Record<string, string> = {};
 
-function resolveLocale(): string {
-  const systemLocale = app.getLocale();
-  if (systemLocale.startsWith('es')) return 'es';
-  if (systemLocale === 'de-CH') return 'de_CH';
-  if (systemLocale.startsWith('de')) return 'de';
+function resolveLocale(preferred?: string): string {
+  const locale = (preferred || app.getLocale()).trim();
+  if (locale === 'de_CH' || locale === 'de-CH') return 'de_CH';
+  if (locale.startsWith('es')) return 'es';
+  if (locale.startsWith('de')) return 'de';
   return 'en';
 }
 
@@ -27,9 +27,9 @@ function readLocale(locale: string): Record<string, string> | null {
   return JSON.parse(fs.readFileSync(filePath, 'utf-8'));
 }
 
-export function loadTranslations(): void {
+export function loadTranslations(locale?: string): void {
   try {
-    translations = readLocale(resolveLocale()) ?? readLocale('en') ?? {};
+    translations = readLocale(resolveLocale(locale)) ?? readLocale('en') ?? {};
   } catch (err) {
     console.error('Failed to load translations:', err);
   }

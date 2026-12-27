@@ -1,4 +1,5 @@
 import { SettingsStore } from "../services/SettingsStore";
+import { setCompactOutput } from "./Output";
 
 export function mountSettingsUI(
   store: SettingsStore,
@@ -20,6 +21,10 @@ export function mountSettingsUI(
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && $("settingsPanel")?.classList.contains("open"))
       $("settingsPanel")?.classList.remove("open");
+    else if ((e.metaKey || e.ctrlKey) && e.key === ",") {
+      e.preventDefault();
+      $("settingsPanel")?.classList.add("open");
+    }
   });
 
   const s = store.get();
@@ -48,6 +53,13 @@ export function mountSettingsUI(
   mini.onchange = () => {
     store.save({ minimap: mini.checked });
     onChange();
+  };
+  const compact = $("compact-output-toggle") as HTMLInputElement;
+  compact.checked = s.compactOutput;
+  setCompactOutput(s.compactOutput);
+  compact.onchange = () => {
+    store.save({ compactOutput: compact.checked });
+    setCompactOutput(compact.checked);
   };
   const ln = $("line-numbers-toggle") as HTMLInputElement;
   ln.checked = s.lineNumbers;

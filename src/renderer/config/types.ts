@@ -4,6 +4,7 @@ export interface AppSettings {
   fontSize: number;
   wordWrap: boolean;
   minimap: boolean;
+  compactOutput: boolean;
   lineNumbers: boolean;
   tabSize: number;
   fontFamily: string;

@@ -9,6 +9,7 @@ export const DEFAULT_SETTINGS = {
   fontSize: 14,
   wordWrap: true,
   minimap: false,
+  compactOutput: false,
   lineNumbers: false,
   tabSize: 2,
   fontFamily: "JetBrains Mono",
