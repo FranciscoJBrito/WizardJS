@@ -47,7 +47,7 @@ flowchart TB
 Read it as three rules:
 
 1. The main process never touches app state. It only sends `menu-*` events down and answers two requests.
-2. Every user action, whatever its source (toolbar button, native menu, keyboard), ends in the same `WizardJSApp` method.
+2. A user action ends in the same place whatever its source (toolbar button, native menu, keyboard). For most actions that place is a `WizardJSApp` method. Two are handled elsewhere: Clear output calls `clearOutput` in `ui/Output.ts` directly, and opening Settings is handled inside `ui/SettingsPanel.ts`.
 3. Persistence goes straight from the renderer to `localStorage`, without passing through the main process.
 
 ## What each component does
@@ -170,6 +170,7 @@ flowchart TD
 Points that are easy to miss when changing this file:
 
 - **Instrumentation happens before transpiling**, on the user's original text, so line numbers in the output match what the user sees.
+- **Simple calls show no result.** `instrumentTopLevelExpressions` leaves a statement alone when it starts with a plain function or method call (see `isVoidFunctionCall`), so a bare `foo()` or `arr.map(...)` prints nothing, even when it returns a value. This avoids a stream of `undefined` for calls made only for their effect. The exceptions are `new` and a short list of built-ins such as `Math.`, `JSON.`, `Array` and `parseInt`.
 - **Output is buffered.** The mock console and `recordResult` push into an array; the sink is called only after the user code has finished. A run that throws shows the error and none of the earlier logs.
 - **Line numbers travel as the first argument.** `console.log(x)` on line 4 becomes `console.log({__line:4}, x)`, and `Output` uses that number to place the value beside line 4.
 - **Execution is synchronous on the UI thread.** While user code is running, timers and click handlers cannot fire. What ends a runaway loop is `__loopGuard`, which throws after a fixed number of iterations, together with the output and time limits checked inside each console call (`MAX_OUTPUT_LINES`, `EXECUTION_TIMEOUT`).
