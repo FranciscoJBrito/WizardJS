@@ -64,7 +64,7 @@ iconutil -c icns icon.iconset -o build/icon.icns && rm -r icon.iconset
 
 - Code, comments and commit messages are in **English**.
 - Every user-facing text must be translated: add the key to **all** files in `public/locales/` (`en`, `es`, `de`, `de_CH`). If you don't speak a language, add the English text and mention it in the PR so someone can help.
-- Follow the existing structure in `src/renderer/` (`core/`, `ui/`, `services/`, `utils/`).
+- Follow the existing structure in `src/renderer/` (`core/`, `ui/`, `services/`, `utils/`). [ARCHITECTURE.md](ARCHITECTURE.md) explains what each part does and how they work together.
 
 ## License
 
